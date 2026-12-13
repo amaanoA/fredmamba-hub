@@ -1,7 +1,7 @@
 {
   "version": "1.5",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-13T17:26:00Z",
+  "updated_utc": "2026-12-13T17:43:00Z",
   "project": {
     "title": "FReD-Mamba2+ — Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -30,7 +30,7 @@
     "d14_thesis_lock": false
   },
   "diag": {
-    "status": "READY FOR COLAB",
+    "status": "READY FOR COLAB (PR #4 OPEN)",
     "prereg": "prereg/FM2_DIAG_look_inside.md",
     "script": "scripts/analyze_fm2_diag.py",
     "paste_cell": "launcher/paste_cells/look_inside_FM2_DIAG_READY.py",
@@ -40,8 +40,8 @@
     "branch": "gemini/fm2-diag",
     "base_branch": "agy/fred-mamba2",
     "base_commit": "9cd963b0ee14f067d7922a9f5ef98dba883d602a",
-    "commit_sha": "PENDING_PR",
-    "pr_url": "https://github.com/amaanoA/fredmamba-thesis/pulls"
+    "commit_sha": "e37fe64581e87e93a987f65a8e52b4f84bcae482",
+    "pr_url": "https://github.com/amaanoA/fredmamba-thesis/pull/4"
   },
   "arms": ["FM2FULL", "FM2-MW3", "FM2-ADN", "FM2-JFG", "FM2PLUS"],
   "arm_details": {
@@ -86,5 +86,5 @@
     "notebooklm_sources": 194,
     "deep_research_reports": 2
   },
-  "notes": "Day 1 (2026-12-14): Both 2024-2026 Deep Research sweeps exported & synthesized; 43/43 corpus PDFs verified intact in Google Drive & synced to FReD-Mamba NotebookLM; Command Hub v1.5 deployed on GitHub Pages; FM2-DIAG pre-registration & paired VM-UNet + FM2FULL diagnostic script opened as PR on amaanoA/fredmamba-thesis (awaiting Ali's approval line before Colab GPU run)."
+  "notes": "Day 1 (2026-12-14): Both 2024-2026 Deep Research sweeps exported & synthesized; 43/43 corpus PDFs verified intact in Google Drive & synced to FReD-Mamba NotebookLM (194 sources); Command Hub v1.5 deployed on GitHub Pages; FM2-DIAG PR #4 opened on amaanoA/fredmamba-thesis at commit e37fe64581e87e93a987f65a8e52b4f84bcae482 (awaiting Ali's approval line before Colab GPU run)."
 }
