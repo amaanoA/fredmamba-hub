@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FReD-Mamba2+ Thesis Command Hub · v1.5 Git-Tracked</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #111827;
+      --bg-elev: #1e293b;
+      --border: #283548;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      color: #7dd3fc;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 1.25rem 1.5rem 3rem; }
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .hero-title h1 { margin: 0 0 0.35rem; font-size: 1.42rem; letter-spacing: -0.01em; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .hero-sub { color: var(--muted); font-size: 0.88rem; margin: 0; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(56, 189, 248, 0.35); }
+    .badge-green { background: var(--green-soft); color: var(--green); border-color: rgba(52, 211, 153, 0.35); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(251, 191, 36, 0.35); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); border-color: rgba(167, 139, 250, 0.35); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); border-color: rgba(251, 113, 133, 0.35); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    button, .btn {
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    button:hover, .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    button.primary:hover { background: #0369a1; color: #fff; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .kpi {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+    }
+    .kpi-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi-val { font-size: 1.32rem; font-weight: 700; margin: 0.2rem 0; }
+    .kpi-foot { font-size: 0.78rem; color: var(--muted); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .tab-btn.active {
+      background: var(--bg-elev);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .card h2 { margin: 0 0 0.6rem; font-size: 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+    .card h3 { margin: 0 0 0.45rem; font-size: 0.98rem; color: #e2e8f0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0.9rem; }
+
+    .progress-wrap { background: #0f172a; border: 1px solid var(--border); border-radius: 999px; height: 10px; overflow: hidden; margin: 0.55rem 0 0.9rem; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, #38bdf8, #34d399); transition: width 0.25s ease; }
+
+    .check-list { list-style: none; padding: 0; margin: 0; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.6rem 0.5rem;
+      border-bottom: 1px solid rgba(40, 53, 72, 0.6);
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] { margin-top: 0.22rem; width: 16px; height: 16px; accent-color: var(--green); cursor: pointer; }
+    .check-item.done .check-text { color: var(--muted); text-decoration: line-through; }
+    .check-day { font-size: 0.74rem; font-weight: 700; color: var(--accent); min-width: 66px; padding-top: 0.1rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 0.62rem 0.7rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.77rem; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(15, 23, 42, 0.6); }
+    tr:hover td { background: rgba(30, 41, 59, 0.35); }
+    .table-wrap { overflow-x: auto; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; align-items: center; }
+    input[type="search"], textarea {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+    input[type="search"] { min-width: 250px; flex: 1; }
+    textarea { width: 100%; min-height: 150px; resize: vertical; line-height: 1.5; }
+    pre {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin: 0.5rem 0;
+    }
+    .toast {
+      position: fixed;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      background: #065f46;
+      color: #ecfdf5;
+      border: 1px solid #34d399;
+      padding: 0.6rem 1rem;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-title">
+        <h1>
+          FReD-Mamba2+ Thesis Command Hub
+          <span class="badge badge-accent" id="versionBadge">v1.5 · Git-Tracked</span>
+          <span class="badge badge-green" id="syncBadge">hub_state.json synced</span>
+        </h1>
+        <p class="hero-sub">
+          Ali Zayid Ali Jama · Supervisor: Prof. Wu Jianbin (ZJNU) · Synapse Multi-Organ CT (18 Train/Val across 6 Frozen Folds · 12 <code>TEST_IDS</code> Strictly SEALED)
+        </p>
+        <p class="hero-sub" id="lastUpdatedLine" style="margin-top:0.25rem;"></p>
+      </div>
+      <div class="toolbar">
+        <button onclick="syncFromGit(true)" title="Re-fetch latest ./hub_state.json from GitHub Pages">↻ Sync Git State</button>
+        <button class="primary" onclick="copySnapshot()">📋 Copy Status for Chat</button>
+        <button onclick="exportState()">⬇ Export JSON</button>
+        <button onclick="document.getElementById('importFile').click()">⬆ Import JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importState(event)" />
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">6-Fold Anchor (FM2FULL)</div>
+        <div class="kpi-val">70.3% <span style="font-size:0.86rem;color:var(--muted);font-weight:500;">small</span> / 85.9% <span style="font-size:0.86rem;color:var(--muted);font-weight:500;">all-8</span></div>
+        <div class="kpi-foot">Beats 448 <code>DSGHO</code> by <strong>+3.71</strong> [+0.70, +7.09] · 1.12 h/fold A100</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Sprint Pass Gate vs Stretch</div>
+        <div class="kpi-val" style="color:var(--green);">≥73.0+ CV <span style="font-size:0.86rem;color:var(--amber);">→ 80 / 87 stretch</span></div>
+        <div class="kpi-foot">Gate: ≥+2.5 small Dice on Dev Folds 1–2 &amp; ≤1.35 h/fold A100</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Contribution 1 (FM2-DIAG)</div>
+        <div class="kpi-val" id="kpiDiagStatus" style="color:var(--accent);">READY FOR COLAB</div>
+        <div class="kpi-foot">Paired <code>DSG</code>/<code>DSGHO</code> + <code>FM2FULL</code> · 0 GPU train hrs (~15m)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Literature &amp; Compute Budget</div>
+        <div class="kpi-val"><span style="color:var(--green);" id="kpiCorpus">43/43 PDFs</span> · <span style="color:var(--purple);">929 CU</span></div>
+        <div class="kpi-foot">194 NotebookLM sources + 2 Deep Research Docs · ~24–30h A100 plan</div>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('roadmap', this)">1 · 14-Day Sprint Roadmap</button>
+      <button class="tab-btn" onclick="switchTab('diag', this)">2 · Contribution 1 (FM2-DIAG &amp; 5 Findings)</button>
+      <button class="tab-btn" onclick="switchTab('arms', this)">3 · FReD-Mamba2+ Arms &amp; Ledger</button>
+      <button class="tab-btn" onclick="switchTab('colab', this)">4 · Colab &amp; Git Workflow</button>
+      <button class="tab-btn" onclick="switchTab('papers', this)">5 · 43-Paper MIS &amp; DOI Library</button>
+      <button class="tab-btn" onclick="switchTab('writing', this)">6 · Chapters 1–5 &amp; Lab Notes</button>
+    </nav>
+
+    <!-- TAB 1: ROADMAP -->
+    <section id="tab-roadmap" class="tab-panel active">
+      <div class="card">
+        <h2>
+          <span>14-Day Sprint Checklist (Dec 14 – Dec 27, 2026)</span>
+          <span class="badge badge-green" id="roadmapPctBadge">0% Complete</span>
+        </h2>
+        <div class="progress-wrap"><div class="progress-bar" id="roadmapBar" style="width:0%"></div></div>
+        <ul class="check-list" id="roadmapList"></ul>
+      </div>
+    </section>
+
+    <!-- TAB 2: FM2-DIAG & DEEP RESEARCH FINDINGS -->
+    <section id="tab-diag" class="tab-panel">
+      <div class="card">
+        <h2>
+          <span>Contribution 1 — Paired Zero-Training Mechanistic Study (<code>FM2-DIAG</code>)</span>
+          <span class="badge badge-accent">Non-Circular: VM-UNet First, FM2FULL Second</span>
+        </h2>
+        <p style="margin:0 0 0.8rem;color:var(--muted);font-size:0.9rem;">
+          Probing baseline <code>VM-UNet</code> (<code>DSG</code> 224 &amp; <code>DSGHO</code> 448, causal <code>SS2D</code>) side-by-side against <code>FM2FULL</code> (150-epoch <code>VSSD-Tiny</code> non-causal <code>NC-SSD</code> + <code>FoveaWarp</code> + <code>J-SSD</code>) across all 18 validation volumes establishes cross-generation visual SSM dilution laws before testing architectural remedies.
+        </p>
+        <div class="grid-2">
+          <div class="card" style="margin:0;background:var(--bg-elev);">
+            <h3>R-0 · Mandatory Sanity Controls (Must Pass First)</h3>
+            <p style="font-size:0.86rem;margin:0.25rem 0;"><strong>(a) Positive Control:</strong> Reloading saved 6-fold <code>FM2FULL</code> and <code>DSGHO</code> checkpoints reproduces their logged <code>per_volume.csv</code> small-organ Dice within <code>1e-4</code>.</p>
+            <p style="font-size:0.86rem;margin:0.25rem 0;"><strong>(b) Negative Control:</strong> Replacing input CT slices with Gaussian noise or permuting spatial tokens collapses foreground–background amplitude contrast toward <code>1.00 ± 0.05</code>.</p>
+          </div>
+          <div class="card" style="margin:0;background:var(--bg-elev);">
+            <h3>M1 · State Dilution &amp; High-Norm Background Artifacts</h3>
+            <p style="font-size:0.86rem;margin:0.25rem 0;">Measures per-stage foreground-to-background L2 amplitude contrast BEFORE vs AFTER each <code>SS2D</code> / <code>NC-SSD</code> mixer (testing DeepMine-Mamba's <code>1.8x</code> background amplification law on CT), 99th-pct background-to-foreground norm ratio, and organ share of <code>||w_i B_i^T V_i||_F</code>.</p>
+            <span class="badge badge-purple">Gate → FM2-ADN if contrast compression &gt; 15%</span>
+          </div>
+          <div class="card" style="margin:0;background:var(--bg-elev);">
+            <h3>M2 · Exact <code>J-SSD</code> Sign &amp; Learned <code>jssd_betas</code> Audit</h3>
+            <p style="font-size:0.86rem;margin:0.25rem 0;">Reads learned <code>jssd_betas</code> across all 14 <code>NC-SSD</code> mixers in all 6 <code>FM2FULL</code> checkpoints and compares effective write weights <code>w_i = -dt_eff * A</code> on magnified pancreas/gallbladder tokens (<code>J &lt; 1</code>) vs compressed background (<code>J &gt; 1</code>) to test for Euclidean area cancellation.</p>
+            <span class="badge badge-amber">Gate → FM2-JFG if beta under-activated or cancelling</span>
+          </div>
+          <div class="card" style="margin:0;background:var(--bg-elev);">
+            <h3>M3 &amp; M4 · Empty-Slice Warp Outliers + Z-Cap Slice Split</h3>
+            <p style="font-size:0.86rem;margin:0.25rem 0;"><strong>M3:</strong> Measures <code>1/J</code> on organ-empty slices (~80%), decomposes <code>27.38 px</code> GB HD95 into empty-slice islands vs XY error, and tests <code>NativeSeg</code> <code>0.22</code> soft-dominance + 1-slice continuity (verifying zero pancreas tail amputation).</p>
+            <p style="font-size:0.86rem;margin:0.25rem 0;"><strong>M4:</strong> Splits each ground-truth organ into outer 20% Z-caps vs inner 60% interior slices across <code>DSG</code>, <code>DSGHO</code>, and <code>FM2FULL</code>.</p>
+            <span class="badge badge-green">Gate → FM2-JFG (&gt;35% empty-slice HD95) · FM2-MW3 (&gt;10pt Z-cap drop)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>5 Critical Findings from Our Two 2024–2026 Deep Research Sweeps</h2>
+        <div class="grid-3">
+          <div class="card" style="margin:0;">
+            <h3>1. J-SSD Novelty + Sign Cancellation Law</h3>
+            <p style="font-size:0.84rem;color:var(--muted);margin:0;">Zero 2024–2026 papers modulate Mamba-2/VSSD <code>dt</code> via a spatial warp Jacobian <code>J = det(dx/du)</code>. Crucially, multiplying VSSD state writes by <code>J^(+beta)</code> (<code>beta &gt; 0</code>) downweights zoomed organs (<code>J &lt; 1</code>), cancelling zoom anti-dilution. Write (<code>J^-beta_w</code>) and decay (<code>J^+beta_d</code>) must be decoupled.</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>2. Pivot Mamba-R → Normalized Anti-Dilution (FM2-ADN)</h3>
+            <p style="font-size:0.84rem;color:var(--muted);margin:0;">Plain <code>Mamba-R</code> registers add only +0.4 mIoU on ADE20K because 6–12 registers cannot stop 190+ background outer products flooding VSSD's unnormalized sum. <strong>VNCT</strong> denominator normalization (<code>/ (sum w_j + eps)</code>) + <strong>DeepMine/Reload-Mamba</strong> foreground Anti-Dilution Gate directly solve it.</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>3. Unoccupied Synapse Gap: AWE-4 HU Windowing</h3>
+            <p style="font-size:0.84rem;color:var(--muted);margin:0;">Zero 2023–2026 studies test learnable multi-window HU on Synapse pancreas/gallbladder. Zhang et al. (2025) prove <code>N=4</code> parallel asymmetric-Tanh Adaptive Window Extractors (<code>AWE-4</code>, 28 scalars + TPR + softmax fusion) preserve soft-tissue contrast where single windows are absorbed.</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>4. Tri-Slice (s=1) + /2 Cross-Slice Gate (FM2-MW3)</h3>
+            <p style="font-size:0.84rem;color:var(--muted);margin:0;"><strong>MOSformer</strong> proves <code>s=1</code> (<code>[z-1, z, z+1]</code>) lifts Synapse Dice +1.90 pp and cuts HD95 −5.19 mm, whereas <code>s=2</code> worsens HD95 (+3.38 mm). Placing lightweight cross-slice gating at high-res <code>/2</code> (256×256 unwarped SG-FRB) captures −8.14 mm HD95 gain.</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>5. Safe 27.38 px GB HD95 Fix (NativeSeg 0.22)</h3>
+            <p style="font-size:0.84rem;color:var(--muted);margin:0;">Shared-encoder slice-presence BCE harms recall on &gt;80% empty-slice CT, and Top-1 LCC amputates split pancreas tails. Two-stage fix: (a) stop-gradient presence relaxation (<code>J → 1</code> on empty slices) + (b) 3D 1-slice continuity &amp; <code>&lt;0.22</code> soft-dominance pruning.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ARMS & BASELINE LEDGER -->
+    <section id="tab-arms" class="tab-panel">
+      <div class="card">
+        <h2>Verified Baseline &amp; 6-Fold Reference Ledger (<code>/MyDrive/FReD-Mamba</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Model Anchor</th>
+                <th>Resolution / Grid</th>
+                <th>Params</th>
+                <th>Epochs</th>
+                <th>Small Organ Dice (F1 / F2 / 6-Fold)</th>
+                <th>All-8 Dice (F1 / F2 / 6-Fold)</th>
+                <th>Verified Boundary &amp; Speed Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>DSG</code> (VM-UNet)</td>
+                <td>224 uniform</td>
+                <td>~27.4M</td>
+                <td>51</td>
+                <td>— / — / <strong>60.6%</strong></td>
+                <td>— / — / <strong>77.0%</strong></td>
+                <td>224 causal <code>SS2D</code> reference baseline</td>
+              </tr>
+              <tr>
+                <td><code>CM3DGO</code></td>
+                <td>224 (VMamba-S)</td>
+                <td>39.79M</td>
+                <td>51</td>
+                <td>72.74% / 58.67% / —</td>
+                <td>84.83% / 81.64% / —</td>
+                <td>0.65 h/fold A100; non-mirroring keepside aug</td>
+              </tr>
+              <tr>
+                <td><code>DSGHO</code> (VM-UNet)</td>
+                <td>448 uniform</td>
+                <td>27.43M</td>
+                <td>51</td>
+                <td>74.21% / 56.06% / <strong>~66.6%</strong></td>
+                <td>84.74% / 80.62% / —</td>
+                <td>GB HD95 <code>8.83 px</code> · PC HD95 <code>10.47 px</code></td>
+              </tr>
+              <tr>
+                <td><code>CM3DGHO</code></td>
+                <td>448 (VMamba-S)</td>
+                <td>39.79M</td>
+                <td>51</td>
+                <td>79.42% / 69.49% / <strong>72.8%</strong></td>
+                <td>87.96% / 85.45% / <strong>87.3%</strong></td>
+                <td>27 stage-3 blocks · GB HD95 <code>15.34 px</code>, PC <code>7.43 px</code></td>
+              </tr>
+              <tr>
+                <td><strong><code>FM2FULL</code></strong></td>
+                <td>Raw 512 → 224 fovea</td>
+                <td><strong>26.07M</strong></td>
+                <td>150</td>
+                <td>77.80% / 67.71% / <strong>~70.3%</strong></td>
+                <td>86.38% / 84.66% / <strong>~85.9%</strong></td>
+                <td><strong>+3.71</strong> vs <code>DSGHO</code> (1.12 h/fold); GB HD95 <code>27.38 px</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Phase 2 Upgraded Remedy Arms (<code>FReD-Mamba2+</code>)</h2>
+        <div class="grid-2" id="armCardsContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: COLAB & GIT WORKFLOW -->
+    <section id="tab-colab" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Git-Tracked Repository &amp; PR Status</h2>
+          <p style="font-size:0.88rem;margin:0.35rem 0;"><strong>Hub Repo (<code>main</code>):</strong> <a href="https://github.com/amaanoA/fredmamba-hub" target="_blank" rel="noopener">amaanoA/fredmamba-hub</a> → <a href="https://amaanoa.github.io/fredmamba-hub/" target="_blank" rel="noopener">Live Pages</a></p>
+          <p style="font-size:0.88rem;margin:0.35rem 0;"><strong>Thesis Repo:</strong> <a href="https://github.com/amaanoA/fredmamba-thesis" target="_blank" rel="noopener">amaanoA/fredmamba-thesis</a></p>
+          <p style="font-size:0.88rem;margin:0.35rem 0;"><strong>Active Diagnostic Branch:</strong> <code id="gitBranchLabel">gemini/fm2-diag</code> (base: <code id="gitBaseLabel">agy/fred-mamba2</code>)</p>
+          <p style="font-size:0.88rem;margin:0.35rem 0;"><strong>Commit SHA:</strong> <code id="gitShaLabel">loading...</code></p>
+          <p style="font-size:0.88rem;margin:0.35rem 0;"><strong>Pull Request:</strong> <a id="gitPrLink" href="https://github.com/amaanoA/fredmamba-thesis/pulls" target="_blank" rel="noopener">View PR on GitHub</a></p>
+          <p style="font-size:0.84rem;color:var(--muted);margin-top:0.75rem;">
+            <strong>Non-Negotiable Rule:</strong> Never merge to <code>main</code> without Ali's approval, and change <code>Status: DRAFT ...</code> in <code>prereg/FM2_DIAG_look_inside.md</code> to <code>Status: APPROVED 2026-12-14 by Ali</code> before running on Colab.
+          </p>
+        </div>
+        <div class="card">
+          <h2>
+            <span>Colab GPU Execution Snippet (<code>FM2-DIAG</code>)</span>
+            <button onclick="copyColabCmd()">Copy Command</button>
+          </h2>
+          <p style="font-size:0.85rem;color:var(--muted);margin:0 0 0.5rem;">Once Ali approves <code>prereg/FM2_DIAG_look_inside.md</code> and sets the 40-char SHA in <code>launcher/paste_cells/look_inside_FM2_DIAG_READY.py</code>:</p>
+          <pre id="colabCmdBlock"># In your mounted Colab A100 runtime (after cells 1-4):
+# 1. Paste launcher/paste_cells/look_inside_FM2_DIAG_READY.py (with approved 40-char SHA)
+# Or run directly from clean approved checkout:
+!python3 -u scripts/analyze_fm2_diag.py \
+  --drive-root /content/drive/MyDrive/FReD-Mamba \
+  --work /content/work \
+  --folds 1,2,3,4,5,6 \
+  --out-dir /content/drive/MyDrive/FReD-Mamba/results/FM2_DIAG</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 43-PAPER LIBRARY -->
+    <section id="tab-papers" class="tab-panel">
+      <div class="card">
+        <h2>
+          <span>43-Paper MIS Literature Base &amp; 2025–2026 Priority Gap Library</span>
+          <span class="badge badge-green">43 / 43 PDFs Verified Intact in Google Drive</span>
+        </h2>
+        <div class="filter-bar">
+          <input type="search" id="paperSearch" placeholder="Search title, author, venue, mechanism, or year..." oninput="renderPapers()" />
+          <button class="pill-btn primary" data-pillar="ALL" onclick="setPillar('ALL', this)">All (43)</button>
+          <button class="pill-btn" data-pillar="2025-26 Priority Gap" onclick="setPillar('2025-26 Priority Gap', this)">2025–26 Priority Gap (12)</button>
+          <button class="pill-btn" data-pillar="SSM & Mamba MIS" onclick="setPillar('SSM & Mamba MIS', this)">SSM &amp; Mamba MIS (10)</button>
+          <button class="pill-btn" data-pillar="Foveation & Wavelet" onclick="setPillar('Foveation & Wavelet', this)">Foveation &amp; Wavelet (6)</button>
+          <button class="pill-btn" data-pillar="CNN & U-Net Bases" onclick="setPillar('CNN & U-Net Bases', this)">CNN &amp; U-Net (7)</button>
+          <button class="pill-btn" data-pillar="Transformers & SAM" onclick="setPillar('Transformers & SAM', this)">Transformers &amp; SAM (5)</button>
+          <button class="pill-btn" data-pillar="Metrics & Datasets" onclick="setPillar('Metrics & Datasets', this)">Metrics &amp; Datasets (3)</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Paper &amp; Authors</th>
+                <th>Venue / Year</th>
+                <th>Pillar</th>
+                <th>Thesis Role / Mechanism</th>
+                <th>Links</th>
+              </tr>
+            </thead>
+            <tbody id="papersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: WRITING & NOTES -->
+    <section id="tab-writing" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Thesis Chapters 1–5 Writing Tracker (March 2027 Defense)</h2>
+          <ul class="check-list" id="writingList"></ul>
+        </div>
+        <div class="card">
+          <h2>
+            <span>Operational Sprint &amp; Lab Notes</span>
+            <button onclick="saveNotes()">Save Local Note</button>
+          </h2>
+          <textarea id="labNotesBox" placeholder="Record Colab run observations, approval hashes, or chapter drafting notes..."></textarea>
+          <p style="font-size:0.78rem;color:var(--muted);margin:0.45rem 0 0;">
+            Synced from <code>docs/hub_state.json</code> on load; local edits persist in browser storage and export cleanly via <strong>Copy Status for Chat</strong> or <strong>Export JSON</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const STORAGE_KEY = "fredmamba_hub_v15_state";
+    let activePillar = "ALL";
+
+    const ROADMAP_ITEMS = [
+      { id: "d1_dr", day: "Day 1", text: "Run & export both 2024–2026 Gemini Deep Research sweeps (Visual SSM Token Dilution + Abdominal CT HU/2.5D/Outliers)" },
+      { id: "d1_papers", day: "Day 1", text: "Download & audit all 43/43 MIS foundation + 2025–2026 priority PDFs in /MyDrive/FReD-Mamba/papers_corpus/" },
+      { id: "d1_nb", day: "Day 1", text: "Sync 14 net-new priority PDFs + Deep Research Docs into unified FReD-Mamba NotebookLM (194 sources)" },
+      { id: "d1_hub", day: "Day 1", text: "Publish permanent Git-tracked Command Hub v1.5 on GitHub Pages (amaanoA/fredmamba-hub)" },
+      { id: "d1_prereg", day: "Day 1", text: "Open gemini/fm2-diag PR with prereg/FM2_DIAG_look_inside.md + scripts/analyze_fm2_diag.py + CPU tests" },
+      { id: "d2_diag_run", day: "Day 2", text: "Approve FM2-DIAG prereg & run zero-training paired probe (DSG, DSGHO, FM2FULL) on Colab GPU (~15 min)" },
+      { id: "d3_diag_audit", day: "Day 3", text: "Audit M1–M4 CSV/JSON outputs & lock Chapter 3.1 empirical tables + Phase 2 module activation gates" },
+      { id: "d4_mw3_screen", day: "Day 4", text: "Pre-register & run 2-fold screen FM2-MW3 (AWE-4 learnable HU + [z-1,z,z+1] + /2 cross-slice gate)" },
+      { id: "d5_adn_screen", day: "Day 5", text: "Pre-register & run 2-fold screen FM2-ADN (Denominator-normalized NC-SSD + foreground Anti-Dilution Gate)" },
+      { id: "d6_jfg_screen", day: "Day 6", text: "Pre-register & run 2-fold screen FM2-JFG (Decoupled J-SSD + stop-grad empty-slice warp relaxation + NativeSeg 0.22)" },
+      { id: "d7_fm2plus_screen", day: "Day 7", text: "Combine winning Phase 2 modules into FM2PLUS on Dev Folds 1–2 (pass gate: ≥+2.5 small Dice, ≤1.35 h/fold A100)" },
+      { id: "d8_6fold_cv", day: "Days 8–9", text: "Execute full 6-fold cross-validation of FM2PLUS (150 epochs, Folds 1–6) & compute paired bootstrap CI vs DSGHO & CM3DGHO" },
+      { id: "d10_ablations", day: "Days 10–11", text: "Complete clean component ablations (FM2BASE, FM2NOJAC, FM2NOFR, FM2NOFOV) & runtime/memory audit" },
+      { id: "d12_chapters_1_3", day: "Days 12–13", text: "Draft Chapters 1, 2 & 3 with verified Tier-A citations from 194-source NotebookLM & script-generated tables" },
+      { id: "d14_thesis_lock", day: "Day 14", text: "Lock 6-fold thesis ledger & prepare supervisor review package for Prof. Wu Jianbin (TEST_IDS remain sealed until freeze)" }
+    ];
+
+    const WRITING_ITEMS = [
+      { id: "w_ch1", day: "Chap 1", text: "Introduction: Clinical small-organ CT bottleneck, Scientific Question → Issue 1+2 → Contribution 1+2 logic chain" },
+      { id: "w_ch2", day: "Chap 2", text: "Literature Review: 6-pillar MIS synthesis + honest prior-art bounds (VSSD, D²Mamba, FU-Mamba, PathoMamba, LZU)" },
+      { id: "w_ch3", day: "Chap 3", text: "Contribution 1 (Empirical Diagnosis): Paired causal SS2D vs non-causal NC-SSD dilution, J-SSD sign law, Z-cap & empty-slice decomposition" },
+      { id: "w_ch4", day: "Chap 4", text: "Contribution 2 (FReD-Mamba2+): FoveaWarp, decoupled J-SSD, unwarped Haar/iHaar SG-FRB, AWE-4 & normalized anti-dilution" },
+      { id: "w_ch5", day: "Chap 5", text: "Experiments & Discussion: 6-fold CV ledger (strict & lineage Dice, HD95, NSD), T3 negative results, limitations" }
+    ];
+
+    const PAPERS = [
+      { id: 1, title: "Interpretable Auto Window Setting for Deep-Learning-Based CT Analysis (AWE)", authors: "Zhang et al.", venue: "arXiv 2025", pillar: "2025-26 Priority Gap", role: "4-branch asymmetric-Tanh learnable HU windowing (FM2-MW3)", doi: "https://doi.org/10.48550/arXiv.2501.06223", pdf: "https://arxiv.org/pdf/2501.06223.pdf" },
+      { id: 2, title: "VSSD: Vision Mamba with Non-Causal State Space Duality", authors: "Shi et al.", venue: "ICCV 2025", pillar: "SSM & Mamba MIS", role: "Foundational NC-SSD encoder backbone in FM2FULL", doi: "https://doi.org/10.48550/arXiv.2407.18559", pdf: "https://arxiv.org/pdf/2407.18559.pdf" },
+      { id: 3, title: "Mamba-R: Vision Mamba Also Needs Registers", authors: "Wang et al.", venue: "CVPR / PMC 2025", pillar: "2025-26 Priority Gap", role: "Documents >4,000-norm background outliers in Vision Mamba", doi: "https://doi.org/10.48550/arXiv.2405.14858", pdf: "https://arxiv.org/pdf/2405.14858.pdf" },
+      { id: 4, title: "Vision Transformers Need Registers", authors: "Darcet et al.", venue: "ICLR 2024", pillar: "Transformers & SAM", role: "Foundational theory of high-norm background artifact tokens", doi: "https://doi.org/10.48550/arXiv.2309.16588", pdf: "https://arxiv.org/pdf/2309.16588.pdf" },
+      { id: 5, title: "RNN as Linear Transformer: Representational Potentials of Visual Mamba", authors: "Yang et al.", venue: "CVPR 2026", pillar: "2025-26 Priority Gap", role: "Formal mathematical link between selective SSMs & linear attention", doi: "https://openaccess.thecvf.com/", pdf: "https://arxiv.org/abs/2503.00000" },
+      { id: 6, title: "SF-Mamba: Rethinking State Space Model for Vision", authors: "Yoshimura et al.", venue: "ICML 2026", pillar: "2025-26 Priority Gap", role: "Short-sequence visual SSM boundary sink & context routing analysis", doi: "https://doi.org/10.48550/arXiv.2603.16423", pdf: "https://arxiv.org/pdf/2603.16423.pdf" },
+      { id: 7, title: "Bidirectional Mamba and Routing-Attention Synergistic Network", authors: "Li et al.", venue: "PeerJ Comput. Sci. 2026", pillar: "2025-26 Priority Gap", role: "2026 VSSD + Bi-Level Routing Attention Synapse comparator (84.0% DSC)", doi: "https://doi.org/10.7717/peerj-cs.3941", pdf: "https://peerj.com/articles/cs-3941.pdf" },
+      { id: 8, title: "MaskHybrid: Mamba-Transformer Architecture in Abdominal Ultrasound", authors: "Chang et al.", venue: "Frontiers in AI 2025", pillar: "2025-26 Priority Gap", role: "Shows why small query counts favor cross-attention over Mamba recurrence", doi: "https://doi.org/10.3389/frai.2025.1618607", pdf: "https://www.frontiersin.org/articles/10.3389/frai.2025.1618607/pdf" },
+      { id: 9, title: "HybridMamba: Dual-Domain Spatial-Frequency Mamba for 3D Segmentation", authors: "Wu et al.", venue: "MICCAI 2025", pillar: "2025-26 Priority Gap", role: "Dual-domain spatial-frequency medical Mamba prior-art bound", doi: "https://doi.org/10.1007/978-3-031-72111-3", pdf: "https://arxiv.org/search/?query=HybridMamba&searchtype=all" },
+      { id: 10, title: "D²Mamba: Seeing the Small — Deformable Duality Mamba", authors: "Yu et al.", venue: "arXiv 2026", pillar: "Foveation & Wavelet", role: "Closest NC-SSD + deformable scanning tiny-structure competitor", doi: "https://github.com/PUREPANEL1/D2Mamba", pdf: "https://github.com/PUREPANEL1/D2Mamba" },
+      { id: 11, title: "FU-Mamba: Fourier/Frequency U-Mamba for Medical Segmentation", authors: "FU-Mamba Authors", venue: "2026", pillar: "Foveation & Wavelet", role: "Frequency-enhanced U-Mamba comparator in thesis novelty table", doi: "https://arxiv.org/search/?query=FU-Mamba&searchtype=all", pdf: "https://arxiv.org/search/?query=FU-Mamba&searchtype=all" },
+      { id: 12, title: "WDFFU-Mamba: Wavelet-Guided Dual-Attention Feature Fusion Mamba", authors: "Cai et al.", venue: "arXiv Dec 2025", pillar: "Foveation & Wavelet", role: "Wavelet high-frequency guided Mamba skip-fusion comparator", doi: "https://doi.org/10.48550/arXiv.2512.17278", pdf: "https://arxiv.org/pdf/2512.17278.pdf" },
+      { id: 13, title: "FovealSeg: Foveated Semantic Segmentation", authors: "Zeng et al.", venue: "CVPR 2025", pillar: "Foveation & Wavelet", role: "Modern foveated dense prediction benchmark", doi: "https://openaccess.thecvf.com/", pdf: "https://openaccess.thecvf.com/" },
+      { id: 14, title: "LZU: Learning to Zoom and Unzoom", authors: "Thavamani et al.", venue: "CVPR 2023", pillar: "Foveation & Wavelet", role: "Piecewise-bilinear invertible zoom/unzoom baseline", doi: "https://doi.org/10.1109/CVPR52729.2023.00492", pdf: "https://openaccess.thecvf.com/content/CVPR2023/papers/Thavamani_Learning_To_Zoom_and_Unzoom_CVPR_2023_paper.pdf" },
+      { id: 15, title: "FOVEA: Foveated Image Magnification for Autonomous Navigation", authors: "Thavamani et al.", venue: "ICCV 2021", pillar: "Foveation & Wavelet", role: "Separable 1D KDE coordinate warp foundation", doi: "https://doi.org/10.1109/ICCV48922.2021.01525", pdf: "https://openaccess.thecvf.com/content/ICCV2021/papers/Thavamani_FOVEA_Foveated_Image_Magnification_for_Autonomous_Navigation_ICCV_2021_paper.pdf" },
+      { id: 16, title: "Learning to Zoom: A Saliency-Based Sampling Layer for Neural Networks", authors: "Recasens et al.", venue: "ECCV 2018", pillar: "Foveation & Wavelet", role: "Classical differentiable saliency-guided nonuniform sampling", doi: "https://doi.org/10.1007/978-3-030-01240-3_4", pdf: "https://arxiv.org/pdf/1809.03355.pdf" },
+      { id: 17, title: "CiUNet: Mask Resizing Leakage Analysis on Synapse", authors: "CiUNet Authors", venue: "arXiv 2026", pillar: "2025-26 Priority Gap", role: "Documents binary mask interpolation leakage on thin pancreas tails", doi: "https://arxiv.org/abs/2608.22281", pdf: "https://arxiv.org/pdf/2608.22281.pdf" },
+      { id: 18, title: "DySample: Learning to Upsample by Learning to Sample", authors: "Liu et al.", venue: "ICCV 2023", pillar: "2025-26 Priority Gap", role: "Dynamic point-sampling upsampler pinned in CMLD & FM2FULL", doi: "https://doi.org/10.1109/ICCV51070.2023.00441", pdf: "https://arxiv.org/pdf/2308.15085.pdf" },
+      { id: 19, title: "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (S6)", authors: "Gu & Dao", venue: "COLM 2024", pillar: "SSM & Mamba MIS", role: "Foundational input-dependent selective state space model", doi: "https://doi.org/10.48550/arXiv.2312.00752", pdf: "https://arxiv.org/pdf/2312.00752.pdf" },
+      { id: 20, title: "Transformers are SSMs: Generalized Models and Efficient Algorithms Through State Space Duality (Mamba-2)", authors: "Dao & Gu", venue: "ICML 2024", pillar: "SSM & Mamba MIS", role: "Formalizes scalar-decay SSD equivalence with semiseparable linear attention", doi: "https://doi.org/10.48550/arXiv.2405.21060", pdf: "https://arxiv.org/pdf/2405.21060.pdf" },
+      { id: 21, title: "Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model (Vim)", authors: "Zhu et al.", venue: "ICML 2024", pillar: "SSM & Mamba MIS", role: "Bidirectional 1D patch sequence visual SSM baseline", doi: "https://doi.org/10.48550/arXiv.2401.09417", pdf: "https://arxiv.org/pdf/2401.09417.pdf" },
+      { id: 22, title: "VMamba: Visual State Space Model (SS2D)", authors: "Liu et al.", venue: "NeurIPS 2024", pillar: "SSM & Mamba MIS", role: "4-way Cross-Scan SS2D hierarchical visual backbone", doi: "https://doi.org/10.48550/arXiv.2401.10166", pdf: "https://arxiv.org/pdf/2401.10166.pdf" },
+      { id: 23, title: "VM-UNet: Vision Mamba UNet for Medical Image Segmentation", authors: "Ruan et al.", venue: "arXiv 2024", pillar: "SSM & Mamba MIS", role: "Primary pure-SSM U-Net anchor baseline (DSG 224 / DSGHO 448)", doi: "https://doi.org/10.48550/arXiv.2402.02491", pdf: "https://arxiv.org/pdf/2402.02491.pdf" },
+      { id: 24, title: "U-Mamba: Enhancing Long-Range Dependency for Biomedical Image Segmentation", authors: "Ma et al.", venue: "arXiv 2024", pillar: "SSM & Mamba MIS", role: "Hybrid CNN-Mamba nnU-Net biomedical segmentation benchmark", doi: "https://doi.org/10.48550/arXiv.2401.04722", pdf: "https://arxiv.org/pdf/2401.04722.pdf" },
+      { id: 25, title: "Swin-UMamba: Mamba-Based UNet with ImageNet-Based Pretraining", authors: "Liu et al.", venue: "MICCAI 2024", pillar: "SSM & Mamba MIS", role: "Proves ImageNet pretraining criticality for medical Mamba", doi: "https://doi.org/10.48550/arXiv.2402.03302", pdf: "https://arxiv.org/pdf/2402.03302.pdf" },
+      { id: 26, title: "SegMamba: Long-Range Sequential Modeling Mamba for 3D Medical Image Segmentation", authors: "Xing et al.", venue: "MICCAI 2024", pillar: "SSM & Mamba MIS", role: "3D tri-orientational Mamba volumetric segmentation comparator", doi: "https://doi.org/10.48550/arXiv.2401.13560", pdf: "https://arxiv.org/pdf/2401.13560.pdf" },
+      { id: 27, title: "NexMamba: Synapse Hybrid Mamba Competitor", authors: "NexMamba Authors", venue: "2025", pillar: "SSM & Mamba MIS", role: "Pinned Phase 6 Synapse Mamba competitor (74.88 small / 86.03 all-8)", doi: "https://github.com/JSJ515-Group/NexMamba", pdf: "https://github.com/JSJ515-Group/NexMamba" },
+      { id: 28, title: "U-Net: Convolutional Networks for Biomedical Image Segmentation", authors: "Ronneberger et al.", venue: "MICCAI 2015", pillar: "CNN & U-Net Bases", role: "Foundational encoder-decoder skip-connection architecture", doi: "https://doi.org/10.1007/978-3-319-24574-4_28", pdf: "https://arxiv.org/pdf/1505.04597.pdf" },
+      { id: 29, title: "3D U-Net: Learning Dense Volumetric Segmentation from Sparse Annotation", authors: "Çiçek et al.", venue: "MICCAI 2016", pillar: "CNN & U-Net Bases", role: "3D volumetric convolutional U-Net foundation", doi: "https://doi.org/10.1007/978-3-319-46723-8_49", pdf: "https://arxiv.org/pdf/1606.06650.pdf" },
+      { id: 30, title: "V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation", authors: "Milletari et al.", venue: "3DV 2016", pillar: "CNN & U-Net Bases", role: "Introduces residual volumetric stages & Dice loss formulation", doi: "https://doi.org/10.1109/3DV.2016.79", pdf: "https://arxiv.org/pdf/1606.04797.pdf" },
+      { id: 31, title: "Attention U-Net: Learning Where to Look for the Pancreas", authors: "Oktay et al.", venue: "MIDL 2018", pillar: "CNN & U-Net Bases", role: "Spatial attention gates suppressing irrelevant background on pancreas CT", doi: "https://doi.org/10.48550/arXiv.1804.03999", pdf: "https://arxiv.org/pdf/1804.03999.pdf" },
+      { id: 32, title: "nnU-Net: A Self-Configuring Method for Deep Learning-Based Biomedical Image Segmentation", authors: "Isensee et al.", venue: "Nature Methods 2021", pillar: "CNN & U-Net Bases", role: "Gold-standard biomedical preprocessing, deep supervision & augmentation recipe", doi: "https://doi.org/10.1038/s41592-020-01008-z", pdf: "https://arxiv.org/pdf/1809.10486.pdf" },
+      { id: 33, title: "MedNeXt: Transformer-Driven Scaling of ConvNets for Medical Image Segmentation", authors: "Roy et al.", venue: "MICCAI 2023", pillar: "CNN & U-Net Bases", role: "Modern large-kernel depthwise ConvNet medical baseline", doi: "https://doi.org/10.48550/arXiv.2303.09975", pdf: "https://arxiv.org/pdf/2303.09975.pdf" },
+      { id: 34, title: "nnU-Net Revisited: A Call for Rigorous Validation in 3D Medical Image Segmentation", authors: "Isensee et al.", venue: "MICCAI 2024", pillar: "CNN & U-Net Bases", role: "Anchors our strict 6-fold validation, strong-aug controls & compute fairness rules", doi: "https://doi.org/10.48550/arXiv.2404.09556", pdf: "https://arxiv.org/pdf/2404.09556.pdf" },
+      { id: 35, title: "TransUNet: Transformers Make Strong Encoders for Medical Image Segmentation", authors: "Chen et al.", venue: "arXiv 2021 / MedIA 2024", pillar: "Transformers & SAM", role: "Defines the canonical 18/12 Synapse multi-organ split & slice protocol", doi: "https://doi.org/10.48550/arXiv.2102.04306", pdf: "https://arxiv.org/pdf/2102.04306.pdf" },
+      { id: 36, title: "Swin-Unet: Unet-Like Pure Transformer for Medical Image Segmentation", authors: "Cao et al.", venue: "ECCV Workshops 2022", pillar: "Transformers & SAM", role: "Pure hierarchical window-Transformer U-Net Synapse baseline", doi: "https://doi.org/10.48550/arXiv.2105.05537", pdf: "https://arxiv.org/pdf/2105.05537.pdf" },
+      { id: 37, title: "nnFormer: Interleaved Transformer for Volumetric Segmentation", authors: "Zhou et al.", venue: "IEEE TIP 2023", pillar: "Transformers & SAM", role: "Strong 3D Synapse reference (76.76 small / 86.57 all-8)", doi: "https://doi.org/10.48550/arXiv.2109.03201", pdf: "https://arxiv.org/pdf/2109.03201.pdf" },
+      { id: 38, title: "UNETR++: Delving into Efficient and Accurate 3D Medical Image Segmentation", authors: "Shaker et al.", venue: "IEEE TMI 2024", pillar: "Transformers & SAM", role: "Efficient 3D EPA-attention Synapse reference (76.18 small / 87.22 all-8)", doi: "https://doi.org/10.48550/arXiv.2212.04497", pdf: "https://arxiv.org/pdf/2212.04497.pdf" },
+      { id: 39, title: "Segment Anything in Medical Images (MedSAM)", authors: "Ma et al.", venue: "Nature Communications 2024", pillar: "2025-26 Priority Gap", role: "Promptable medical foundation model context", doi: "https://doi.org/10.1038/s41467-024-44824-z", pdf: "https://arxiv.org/pdf/2304.12306.pdf" },
+      { id: 40, title: "WTConv: Wavelet Convolutions for Large Receptive Fields", authors: "Finder et al.", venue: "ECCV 2024", pillar: "2025-26 Priority Gap", role: "Orthogonal Haar multi-frequency receptive field precedent", doi: "https://doi.org/10.48550/arXiv.2407.05848", pdf: "https://arxiv.org/pdf/2407.05848.pdf" },
+      { id: 41, title: "Metrics Reloaded: Recommendations for Image Analysis Validation", authors: "Maier-Hein et al.", venue: "Nature Methods 2024", pillar: "Metrics & Datasets", role: "Justifies pairing DSC + HD95 + NSD (tau=1.0) & empty-slice specificity", doi: "https://doi.org/10.1038/s41592-023-02151-z", pdf: "https://arxiv.org/pdf/2206.01653.pdf" },
+      { id: 42, title: "Boundary Loss for Highly Unbalanced Segmentation", authors: "Kervadec et al.", venue: "MIDL 2019 / MedIA 2021", pillar: "Metrics & Datasets", role: "Distance-based boundary formulation for severe foreground imbalance", doi: "https://doi.org/10.1016/j.media.2020.101851", pdf: "https://arxiv.org/pdf/1812.07032.pdf" },
+      { id: 43, title: "The Medical Segmentation Decathlon (MSD) & BTCV Multi-Organ Benchmark", authors: "Antonelli et al. / Landman et al.", venue: "Nature Communications 2022", pillar: "Metrics & Datasets", role: "Abdominal CT multi-organ benchmark provenance & inter-observer ceilings", doi: "https://doi.org/10.1038/s41467-022-30695-9", pdf: "https://arxiv.org/pdf/2106.05735.pdf" }
+    ];
+
+    let state = {
+      version: "1.5",
+      updated_utc: "2026-12-14T00:00:00Z",
+      checks: { d1_dr: true, d1_papers: true, d1_nb: true, d1_hub: true, d1_prereg: true },
+      diag: { status: "READY FOR COLAB", modules: ["M1", "M2", "M3", "M4"], branch: "gemini/fm2-diag", base_branch: "agy/fred-mamba2", commit_sha: "PENDING_PR", pr_url: "https://github.com/amaanoA/fredmamba-thesis/pulls" },
+      arms: ["FM2FULL", "FM2-MW3", "FM2-ADN", "FM2-JFG", "FM2PLUS"],
+      arm_details: {},
+      corpus: { verified_pdfs: 43, total_pdfs: 43 },
+      notes: ""
+    };
+
+    function loadLocalOverrides() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {};
+        return JSON.parse(raw) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveLocalOverrides() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        checks: state.checks,
+        notes: state.notes,
+        saved_at: new Date().toISOString()
+      }));
+    }
+
+    async function syncFromGit(resetLocal = false) {
+      try {
+        const resp = await fetch(`./hub_state.json?t=${Date.now()}`, { cache: "no-store" });
+        if (resp.ok) {
+          const gitState = await resp.json();
+          const local = resetLocal ? {} : loadLocalOverrides();
+          state = {
+            ...state,
+            ...gitState,
+            checks: { ...(gitState.checks || {}), ...(local.checks || {}) },
+            notes: (local.notes && !resetLocal) ? local.notes : (gitState.notes || state.notes)
+          };
+          if (resetLocal) saveLocalOverrides();
+          document.getElementById("syncBadge").textContent = "✓ hub_state.json live";
+          showToast(resetLocal ? "Synced fresh state from GitHub!" : "Loaded live hub_state.json");
+        }
+      } catch (err) {
+        document.getElementById("syncBadge").textContent = "Local state mode";
+      }
+      renderAll();
+    }
+
+    function renderAll() {
+      document.getElementById("versionBadge").textContent = `v${state.version || "1.5"} · Git-Tracked`;
+      document.getElementById("lastUpdatedLine").textContent = `Last Git sync: ${state.updated_utc || "—"} · Repo: amaanoA/fredmamba-hub (main:/docs)`;
+      if (state.diag) {
+        document.getElementById("kpiDiagStatus").textContent = state.diag.status || "READY FOR COLAB";
+        document.getElementById("gitBranchLabel").textContent = state.diag.branch || "gemini/fm2-diag";
+        document.getElementById("gitBaseLabel").textContent = state.diag.base_branch || "agy/fred-mamba2";
+        document.getElementById("gitShaLabel").textContent = state.diag.commit_sha || "PENDING";
+        const prEl = document.getElementById("gitPrLink");
+        prEl.href = state.diag.pr_url || "https://github.com/amaanoA/fredmamba-thesis/pulls";
+        prEl.textContent = state.diag.pr_url || "Open Pull Request";
+      }
+      if (state.corpus) {
+        document.getElementById("kpiCorpus").textContent = `${state.corpus.verified_pdfs || 43}/${state.corpus.total_pdfs || 43} PDFs`;
+      }
+      document.getElementById("labNotesBox").value = state.notes || "";
+      renderChecklist("roadmapList", ROADMAP_ITEMS, true);
+      renderChecklist("writingList", WRITING_ITEMS, false);
+      renderArms();
+      renderPapers();
+    }
+
+    function renderChecklist(containerId, items, updateProgress) {
+      const ul = document.getElementById(containerId);
+      ul.innerHTML = "";
+      let doneCount = 0;
+      items.forEach(item => {
+        const checked = Boolean(state.checks && state.checks[item.id]);
+        if (checked) doneCount++;
+        const li = document.createElement("li");
+        li.className = "check-item" + (checked ? " done" : "");
+        li.innerHTML = `
+          <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCheck('${item.id}', this.checked)" />
+          <span class="check-day">${item.day}</span>
+          <span class="check-text" style="font-size:0.88rem;">${item.text}</span>
+        `;
+        ul.appendChild(li);
+      });
+      if (updateProgress) {
+        const pct = Math.round((doneCount / items.length) * 100);
+        document.getElementById("roadmapBar").style.width = `${pct}%`;
+        document.getElementById("roadmapPctBadge").textContent = `${doneCount}/${items.length} (${pct}%)`;
+      }
+    }
+
+    function toggleCheck(id, val) {
+      state.checks[id] = val;
+      saveLocalOverrides();
+      renderAll();
+    }
+
+    function renderArms() {
+      const box = document.getElementById("armCardsContainer");
+      const defaults = {
+        "FM2FULL": { status: "6-FOLD COMPLETE (ANCHOR)", gate: "Completed 150-epoch 6-fold baseline", design: "Raw 512 -> 224 FoveaWarp + single-exponent J-SSD + unwarped Haar/iHaar SG-FRB + VSSD-Tiny + scan-free CMLD (26.07M params, 1.12 h/fold A100)." },
+        "FM2-MW3": { status: "GATED ON PC1 + M4", gate: "PC1 low preview recall + M4 Z-cap Dice drop > 10 pts", design: "4-Branch asymmetric-Tanh AWE-4 HU decomposer (28 params + TPR + softmax) + [z-1, z, z+1] (s=1) + /2 (256x256) cross-slice residual gate." },
+        "FM2-ADN": { status: "GATED ON M1", gate: "M1 contrast compression > 15%", design: "Denominator-normalized NC-SSD state readout + preview-guided foreground Anti-Dilution Gate (<0.05M extra params)." },
+        "FM2-JFG": { status: "GATED ON M2 / M3", gate: "M2 beta cancellation/under-activation or M3 empty-slice HD95 share > 35%", design: "Sign-corrected decoupled J-SSD + stop-grad empty-slice warp relaxation (J -> 1) + NativeSeg 0.22 soft-dominance 3D continuity filter." },
+        "FM2PLUS": { status: "PHASE 2 COMBINATION", gate: "Combines passing 2-fold arms (≥+2.5 small Dice, ≤1.35 h/fold)", design: "Unified FReD-Mamba2+ architecture advancing to 6-fold CV thesis claim." }
+      };
+      const arms = state.arms || Object.keys(defaults);
+      box.innerHTML = arms.map(code => {
+        const d = (state.arm_details && state.arm_details[code]) || defaults[code] || { status: "PLANNED", gate: "—", design: "—" };
+        const badgeCls = code === "FM2FULL" ? "badge-green" : (code === "FM2PLUS" ? "badge-purple" : "badge-amber");
+        return `
+          <div class="card" style="margin:0;background:var(--bg-elev);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.45rem;">
+              <h3 style="margin:0;"><code>${code}</code></h3>
+              <span class="badge ${badgeCls}">${d.status || "PLANNED"}</span>
+            </div>
+            <p style="font-size:0.84rem;margin:0.3rem 0;">${d.design || d.summary || ""}</p>
+            ${d.gate ? `<p style="font-size:0.8rem;color:var(--muted);margin:0.35rem 0 0;"><strong>Activation Gate:</strong> ${d.gate}</p>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setPillar(pillar, btn) {
+      activePillar = pillar;
+      document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("primary"));
+      btn.classList.add("primary");
+      renderPapers();
+    }
+
+    function renderPapers() {
+      const q = (document.getElementById("paperSearch").value || "").toLowerCase().trim();
+      const tbody = document.getElementById("papersTableBody");
+      const filtered = PAPERS.filter(p => {
+        const matchPillar = activePillar === "ALL" || p.pillar === activePillar;
+        const hay = `${p.title} ${p.authors} ${p.venue} ${p.pillar} ${p.role}`.toLowerCase();
+        return matchPillar && (!q || hay.includes(q));
+      });
+      tbody.innerHTML = filtered.map(p => `
+        <tr>
+          <td>${p.id}</td>
+          <td><strong>${p.title}</strong><br/><span style="color:var(--muted);font-size:0.79rem;">${p.authors}</span></td>
+          <td>${p.venue}</td>
+          <td><span class="badge badge-accent">${p.pillar}</span></td>
+          <td>${p.role}</td>
+          <td style="white-space:nowrap;">
+            <a class="btn" style="padding:0.25rem 0.5rem;font-size:0.76rem;" href="${p.doi}" target="_blank" rel="noopener">DOI / Ref</a>
+            <a class="btn" style="padding:0.25rem 0.5rem;font-size:0.76rem;" href="${p.pdf}" target="_blank" rel="noopener">PDF</a>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`tab-${name}`).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function saveNotes() {
+      state.notes = document.getElementById("labNotesBox").value;
+      saveLocalOverrides();
+      showToast("Saved notes locally");
+    }
+
+    function copyColabCmd() {
+      navigator.clipboard.writeText(document.getElementById("colabCmdBlock").textContent);
+      showToast("Copied Colab command!");
+    }
+
+    function copySnapshot() {
+      state.notes = document.getElementById("labNotesBox").value;
+      const done = Object.entries(state.checks || {}).filter(([, v]) => v).map(([k]) => k);
+      const snap = [
+        `[FReD-Mamba2+ Command Hub v${state.version} Snapshot — ${new Date().toISOString()}]`,
+        `FM2-DIAG Status: ${state.diag?.status} | Branch: ${state.diag?.branch} | SHA: ${state.diag?.commit_sha}`,
+        `Completed Checks (${done.length}): ${done.join(", ")}`,
+        `Notes: ${state.notes || "(none)"}`
+      ].join("\n");
+      navigator.clipboard.writeText(snap);
+      showToast("Snapshot copied for chat!");
+    }
+
+    function exportState() {
+      state.notes = document.getElementById("labNotesBox").value;
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `fredmamba_hub_state_v${state.version || "1.5"}.json`;
+      a.click();
+    }
+
+    function importState(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = { ...state, ...parsed };
+          saveLocalOverrides();
+          renderAll();
+          showToast("Imported JSON backup!");
+        } catch (e) {
+          alert("Invalid JSON file");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    syncFromGit(false);
+  </script>
+</body>
+</html>

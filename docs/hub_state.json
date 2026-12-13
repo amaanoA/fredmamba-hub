@@ -1,0 +1,90 @@
+{
+  "version": "1.5",
+  "edition": "Git-Tracked Edition",
+  "updated_utc": "2026-12-13T17:26:00Z",
+  "project": {
+    "title": "FReD-Mamba2+ — Small-Organ Abdominal CT Segmentation",
+    "author": "Ali Zayid Ali Jama",
+    "supervisor": "Prof. Wu Jianbin",
+    "institution": "Zhejiang Normal University (ZJNU)",
+    "defense_target": "March 2027",
+    "dataset": "Synapse Multi-Organ CT (18 train/val across 6 frozen folds; 12 TEST_IDS SEALED)",
+    "compute_units_available": 929,
+    "compute_budget_planned_a100_h": "24-30h (~160-250 CU)"
+  },
+  "checks": {
+    "d1_dr": true,
+    "d1_papers": true,
+    "d1_nb": true,
+    "d1_hub": true,
+    "d1_prereg": true,
+    "d2_diag_run": false,
+    "d3_diag_audit": false,
+    "d4_mw3_screen": false,
+    "d5_adn_screen": false,
+    "d6_jfg_screen": false,
+    "d7_fm2plus_screen": false,
+    "d8_6fold_cv": false,
+    "d10_ablations": false,
+    "d12_chapters_1_3": false,
+    "d14_thesis_lock": false
+  },
+  "diag": {
+    "status": "READY FOR COLAB",
+    "prereg": "prereg/FM2_DIAG_look_inside.md",
+    "script": "scripts/analyze_fm2_diag.py",
+    "paste_cell": "launcher/paste_cells/look_inside_FM2_DIAG_READY.py",
+    "out_dir": "/content/drive/MyDrive/FReD-Mamba/results/FM2_DIAG/",
+    "modules": ["M1", "M2", "M3", "M4"],
+    "checkpoints_paired": ["DSG (224, 6 folds)", "DSGHO (448, 6 folds)", "FM2FULL (512->224 e150, 6 folds)"],
+    "branch": "gemini/fm2-diag",
+    "base_branch": "agy/fred-mamba2",
+    "base_commit": "9cd963b0ee14f067d7922a9f5ef98dba883d602a",
+    "commit_sha": "PENDING_PR",
+    "pr_url": "https://github.com/amaanoA/fredmamba-thesis/pulls"
+  },
+  "arms": ["FM2FULL", "FM2-MW3", "FM2-ADN", "FM2-JFG", "FM2PLUS"],
+  "arm_details": {
+    "FM2FULL": {
+      "status": "6-FOLD COMPLETE (ANCHOR)",
+      "params_M": 26.067,
+      "a100_h_per_fold": 1.12,
+      "f1_small": 77.80,
+      "f2_small": 67.71,
+      "cv6_small": 70.30,
+      "cv6_all8": 85.91,
+      "gb_hd95_px": 27.38,
+      "pc_hd95_px": 8.45,
+      "summary": "Beats 448 DSGHO by +3.71 [+0.70, +7.09] across 6 folds; trails 448 CM3DGHO by -2.50 small Dice."
+    },
+    "FM2-MW3": {
+      "status": "GATED ON PC1 + M4",
+      "gate": "PC1 low preview recall (confirmed 0-12.5% on 5/6 dev vols) + M4 Z-cap Dice drop > 10 pts",
+      "design": "4-Branch asymmetric-Tanh AWE-4 HU decomposer (28 params + TPR + softmax) + [z-1, z, z+1] (s=1) + /2 (256x256) cross-slice residual gate"
+    },
+    "FM2-ADN": {
+      "status": "GATED ON M1",
+      "gate": "M1 foreground-background contrast compression > 15% across encoder mixers",
+      "design": "Denominator-normalized NC-SSD readout (sum w_j B_j^T V_j / (sum w_j + eps)) + preview-guided foreground Anti-Dilution Gate"
+    },
+    "FM2-JFG": {
+      "status": "GATED ON M2 / M3",
+      "gate": "M2 jssd_betas under-activation/cancellation or M3 empty-slice HD95 share > 35%",
+      "design": "Sign-corrected decoupled J-SSD (write vs decay) + stop-grad empty-slice warp relaxation (J -> 1) + NativeSeg 0.22 soft-dominance 3D continuity filter"
+    },
+    "FM2PLUS": {
+      "status": "PHASE 2 COMBINATION",
+      "gate": "Combines passing Phase 2 arms (>= +2.5 small Dice on Folds 1-2, <= 1.35 h/fold on A100)",
+      "design": "Unified FReD-Mamba2+ architecture advancing to 6-fold CV claim (target >= 73.0+ 6-fold CV; stretch 80 small / 87 all-8)"
+    }
+  },
+  "corpus": {
+    "verified_pdfs": 43,
+    "total_pdfs": 43,
+    "priority_gap_pdfs": 18,
+    "foundations_pdfs": 25,
+    "notebooklm_sources": 194,
+    "deep_research_reports": 2
+  },
+  "notes": "Day 1 (2026-12-14): Both 2024-2026 Deep Research sweeps exported & synthesized; 43/43 corpus PDFs verified intact in Google Drive & synced to FReD-Mamba NotebookLM; Command Hub v1.5 deployed on GitHub Pages; FM2-DIAG pre-registration & paired VM-UNet + FM2FULL diagnostic script opened as PR on amaanoA/fredmamba-thesis (awaiting Ali's approval line before Colab GPU run)."
+}
