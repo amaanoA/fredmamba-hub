@@ -1,7 +1,7 @@
 {
   "version": "1.5",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-14T20:51:00Z",
+  "updated_utc": "2026-12-14T21:35:00Z",
   "project": {
     "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -18,8 +18,8 @@
     "d1_nb": true,
     "d1_hub": true,
     "d1_prereg": true,
-    "d2_diag_run": false,
-    "d3_diag_audit": false,
+    "d2_diag_run": true,
+    "d3_diag_audit": true,
     "d4_mw3_screen": false,
     "d5_adn_screen": false,
     "d6_jfg_screen": false,
@@ -30,7 +30,7 @@
     "d14_thesis_lock": false
   },
   "diag": {
-    "status": "AMENDMENT 1 APPROVED \u2014 RUN ON COLAB",
+    "status": "COMPLETE (R-0 PASSED \u00b7 ALL 3 PHASE 2 REMEDIES UNLOCKED)",
     "prereg": "prereg/FM2_DIAG_look_inside.md",
     "script": "scripts/analyze_fm2_diag.py",
     "paste_cell": "launcher/paste_cells/look_inside_FM2_DIAG_READY.py",
@@ -51,7 +51,32 @@
     "base_commit": "9cd963b0ee14f067d7922a9f5ef98dba883d602a",
     "commit_sha": "8aaf4d38253ea35351f762858dc6cb94fef82c1d",
     "pr_url": "https://github.com/amaanoA/fredmamba-thesis/pull/4",
-    "approved_commit_sha": "ec5077e16d9e78edcaa825b332765b1dacac2bc3"
+    "approved_commit_sha": "ec5077e16d9e78edcaa825b332765b1dacac2bc3",
+    "measured_utc": "2026-12-14T21:25:40Z",
+    "gpu": "NVIDIA L4 (batch=32)",
+    "r0_max_diff_pts": 0.0168,
+    "findings": {
+      "m1_dsg_compression_pct": 29.1,
+      "m1_dsgho_compression_pct": 27.2,
+      "m1_fm2_compression_pct": -5.7,
+      "m1_fm2_small_write_share_pct": 4.3,
+      "m1_fm2_p99_bg_to_fg_norm": 1.6,
+      "m2_beta_status": "UNDER_ACTIVATED",
+      "m2_under_activated_pct": 59.5,
+      "m2_pos_cancelling_pct": 20.6,
+      "m2_neg_boost_pct": 19.8,
+      "m2_zoom_fg_mult": 0.9888,
+      "m2_comp_bg_mult": 1.0073,
+      "m3_empty_slice_max_zoom": 2.42,
+      "m3_gb_hd95_raw_px": 27.38,
+      "m3_gb_hd95_xy_px": 6.51,
+      "m3_gb_hd95_nativeseg022_px": 7.98,
+      "m3_pc_tail_amputations_at_022": 4,
+      "m4_dsg_zcap_drop_pts": 26.87,
+      "m4_dsgho_zcap_drop_pts": 28.04,
+      "m4_fm2_zcap_drop_pts": 27.04,
+      "m4_pc_low_preview_recall_vols": "17/18 (mean 26.7%)"
+    }
   },
   "arms": [
     "FM2FULL",
@@ -74,17 +99,17 @@
       "summary": "Beats 448 DSGHO by +3.71 [+0.70, +7.09] across 6 folds; trails 448 CM3DGHO by -2.50 small Dice."
     },
     "FM2-MW3": {
-      "status": "GATED ON PC1 + M4",
+      "status": "UNLOCKED FOR 2-FOLD SCREEN (PC1 17/18 + M4 +27.04 pts)",
       "gate": "PC1 low preview recall (confirmed 0-12.5% on 5/6 dev vols) + M4 Z-cap Dice drop > 10 pts",
       "design": "4-Branch asymmetric-Tanh AWE-4 HU decomposer (28 params + TPR + softmax) + [z-1, z, z+1] (s=1) + /2 (256x256) cross-slice residual gate"
     },
     "FM2-ADN": {
-      "status": "GATED ON M1",
+      "status": "UNLOCKED FOR 2-FOLD SCREEN (M1 27.2% DSGHO + 95.7% BG Flood)",
       "gate": "M1 foreground-background contrast compression > 15% across encoder mixers",
       "design": "Denominator-normalized NC-SSD readout (sum w_j B_j^T V_j / (sum w_j + eps)) + preview-guided foreground Anti-Dilution Gate"
     },
     "FM2-JFG": {
-      "status": "GATED ON M2 / M3",
+      "status": "UNLOCKED FOR 2-FOLD SCREEN (M2 59.5% Asleep + M3 GB 27.38->7.98 px)",
       "gate": "M2 jssd_betas under-activation/cancellation or M3 empty-slice HD95 share > 35%",
       "design": "Sign-corrected decoupled J-SSD (write vs decay) + stop-grad empty-slice warp relaxation (J -> 1) + NativeSeg 0.22 soft-dominance 3D continuity filter"
     },
@@ -102,5 +127,5 @@
     "notebooklm_sources": 194,
     "deep_research_reports": 2
   },
-  "notes": "2026-12-15: Ali approved FM2_DIAG Amendment 1 (\"approved\") \u2014 batch=32, KPP 0.05-pt A100 R-0 tolerance, unnormalized residual-block M1 tap (with post-LN beside), eval set_recompute(False), and per-checkpoint caching. Pinned approval SHA ec5077e16d9e78edcaa825b332765b1dacac2bc3 (PR #4 head 8aaf4d38253ea35351f762858dc6cb94fef82c1d)."
+  "notes": "2026-12-14T21:25:40Z: FM2_DIAG Amendment 1 (ec5077e) completed across 18 checkpoints (6 DSG, 6 DSGHO, 6 FM2FULL) and 18 validation volumes on NVIDIA L4. R-0 PASSED (max diff 0.0168 pts). All three Phase 2 screens (FM2-MW3, FM2-ADN, FM2-JFG) unlocked; M3 caught 4 split-Pancreas tail clips under post-hoc 0.22, motivating training-time empty-slice gating over aggressive post-hoc pancreas pruning."
 }
