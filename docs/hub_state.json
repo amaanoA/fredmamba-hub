@@ -1,7 +1,7 @@
 {
   "version": "1.5",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-14T18:55:00Z",
+  "updated_utc": "2026-12-14T20:51:00Z",
   "project": {
     "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -30,7 +30,7 @@
     "d14_thesis_lock": false
   },
   "diag": {
-    "status": "APPROVED \u2014 RUN ON COLAB",
+    "status": "AMENDMENT 1 APPROVED \u2014 RUN ON COLAB",
     "prereg": "prereg/FM2_DIAG_look_inside.md",
     "script": "scripts/analyze_fm2_diag.py",
     "paste_cell": "launcher/paste_cells/look_inside_FM2_DIAG_READY.py",
@@ -49,9 +49,9 @@
     "branch": "gemini/fm2-diag",
     "base_branch": "agy/fred-mamba2",
     "base_commit": "9cd963b0ee14f067d7922a9f5ef98dba883d602a",
-    "commit_sha": "63046d1c6c81f10e696de2b4f68531df5e5d6e48",
+    "commit_sha": "8aaf4d38253ea35351f762858dc6cb94fef82c1d",
     "pr_url": "https://github.com/amaanoA/fredmamba-thesis/pull/4",
-    "approved_commit_sha": "e7d3bda7cda5c570d2070493b4ae1a70ebc9e1a4"
+    "approved_commit_sha": "ec5077e16d9e78edcaa825b332765b1dacac2bc3"
   },
   "arms": [
     "FM2FULL",
@@ -102,5 +102,5 @@
     "notebooklm_sources": 194,
     "deep_research_reports": 2
   },
-  "notes": "2026-12-15: Ali approved FM2_DIAG (\"APPROVED ALL POINTS.\"). Approval commit e7d3bda7cda5c570d2070493b4ae1a70ebc9e1a4 pinned in launcher/paste_cells/look_inside_FM2_DIAG_READY.py (PR #4 head 63046d1c6c81f10e696de2b4f68531df5e5d6e48). Ready for ~15-min zero-training Colab GPU run across saved DSG, DSGHO, and FM2FULL checkpoints."
+  "notes": "2026-12-15: Ali approved FM2_DIAG Amendment 1 (\"approved\") \u2014 batch=32, KPP 0.05-pt A100 R-0 tolerance, unnormalized residual-block M1 tap (with post-LN beside), eval set_recompute(False), and per-checkpoint caching. Pinned approval SHA ec5077e16d9e78edcaa825b332765b1dacac2bc3 (PR #4 head 8aaf4d38253ea35351f762858dc6cb94fef82c1d)."
 }
