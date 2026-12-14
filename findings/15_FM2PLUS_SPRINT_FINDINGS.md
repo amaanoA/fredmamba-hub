@@ -55,7 +55,7 @@
 ```markdown
 # FM2_DIAG: Paired Mechanistic Look-Inside of Small-Organ State Dilution, J-SSD Sign Dynamics, Empty-Slice Warp Outliers, and Z-Cap Error (`VM-UNet` vs `FM2FULL`)
 
-Status: DRAFT 2026-12-14 (awaiting Ali's approval line before running on Colab)
+Status: APPROVED 2026-12-15 by Ali ("APPROVED ALL POINTS.")
 Level: zero-training paired look-inside diagnostic across saved 6-fold validation checkpoints (`DSG` 224, `DSGHO` 448, `FM2FULL` e150). Not a training screen or test-set touch. Sealed Synapse test set (`TEST_IDS`) is untouched.
 
 ## In plain words (the 5 lines Ali approves)

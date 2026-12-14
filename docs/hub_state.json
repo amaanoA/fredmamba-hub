@@ -1,9 +1,9 @@
 {
   "version": "1.5",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-13T17:43:00Z",
+  "updated_utc": "2026-12-14T18:55:00Z",
   "project": {
-    "title": "FReD-Mamba2+ — Small-Organ Abdominal CT Segmentation",
+    "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
     "supervisor": "Prof. Wu Jianbin",
     "institution": "Zhejiang Normal University (ZJNU)",
@@ -30,28 +30,44 @@
     "d14_thesis_lock": false
   },
   "diag": {
-    "status": "READY FOR COLAB (PR #4 OPEN)",
+    "status": "APPROVED \u2014 RUN ON COLAB",
     "prereg": "prereg/FM2_DIAG_look_inside.md",
     "script": "scripts/analyze_fm2_diag.py",
     "paste_cell": "launcher/paste_cells/look_inside_FM2_DIAG_READY.py",
     "out_dir": "/content/drive/MyDrive/FReD-Mamba/results/FM2_DIAG/",
-    "modules": ["M1", "M2", "M3", "M4"],
-    "checkpoints_paired": ["DSG (224, 6 folds)", "DSGHO (448, 6 folds)", "FM2FULL (512->224 e150, 6 folds)"],
+    "modules": [
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+    ],
+    "checkpoints_paired": [
+      "DSG (224, 6 folds)",
+      "DSGHO (448, 6 folds)",
+      "FM2FULL (512->224 e150, 6 folds)"
+    ],
     "branch": "gemini/fm2-diag",
     "base_branch": "agy/fred-mamba2",
     "base_commit": "9cd963b0ee14f067d7922a9f5ef98dba883d602a",
-    "commit_sha": "e37fe64581e87e93a987f65a8e52b4f84bcae482",
-    "pr_url": "https://github.com/amaanoA/fredmamba-thesis/pull/4"
+    "commit_sha": "63046d1c6c81f10e696de2b4f68531df5e5d6e48",
+    "pr_url": "https://github.com/amaanoA/fredmamba-thesis/pull/4",
+    "approved_commit_sha": "e7d3bda7cda5c570d2070493b4ae1a70ebc9e1a4"
   },
-  "arms": ["FM2FULL", "FM2-MW3", "FM2-ADN", "FM2-JFG", "FM2PLUS"],
+  "arms": [
+    "FM2FULL",
+    "FM2-MW3",
+    "FM2-ADN",
+    "FM2-JFG",
+    "FM2PLUS"
+  ],
   "arm_details": {
     "FM2FULL": {
       "status": "6-FOLD COMPLETE (ANCHOR)",
       "params_M": 26.067,
       "a100_h_per_fold": 1.12,
-      "f1_small": 77.80,
+      "f1_small": 77.8,
       "f2_small": 67.71,
-      "cv6_small": 70.30,
+      "cv6_small": 70.3,
       "cv6_all8": 85.91,
       "gb_hd95_px": 27.38,
       "pc_hd95_px": 8.45,
@@ -86,5 +102,5 @@
     "notebooklm_sources": 194,
     "deep_research_reports": 2
   },
-  "notes": "Day 1 (2026-12-14): Both 2024-2026 Deep Research sweeps exported & synthesized; 43/43 corpus PDFs verified intact in Google Drive & synced to FReD-Mamba NotebookLM (194 sources); Command Hub v1.5 deployed on GitHub Pages; FM2-DIAG PR #4 opened on amaanoA/fredmamba-thesis at commit e37fe64581e87e93a987f65a8e52b4f84bcae482 (awaiting Ali's approval line before Colab GPU run)."
+  "notes": "2026-12-15: Ali approved FM2_DIAG (\"APPROVED ALL POINTS.\"). Approval commit e7d3bda7cda5c570d2070493b4ae1a70ebc9e1a4 pinned in launcher/paste_cells/look_inside_FM2_DIAG_READY.py (PR #4 head 63046d1c6c81f10e696de2b4f68531df5e5d6e48). Ready for ~15-min zero-training Colab GPU run across saved DSG, DSGHO, and FM2FULL checkpoints."
 }
