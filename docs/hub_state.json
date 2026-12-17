@@ -1,7 +1,7 @@
 {
-  "version": "1.5",
+  "version": "1.6",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-17T21:55:00Z",
+  "updated_utc": "2026-12-17T22:11:00Z",
   "project": {
     "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -99,21 +99,23 @@
       "summary": "Beats 448 DSGHO by +3.71 [+0.70, +7.09] across 6 folds; trails 448 CM3DGHO by -2.50 small Dice."
     },
     "FM2-MW3": {
-      "status": "DRAFT PREREG READY (26.085M, awaiting Ali approval)",
-      "gate": "PC1 low preview recall (confirmed 0-12.5% on 5/6 dev vols) + M4 Z-cap Dice drop > 10 pts",
-      "design": "4-Branch asymmetric-Tanh AWE-4 HU decomposer (28 params + TPR + softmax) + [z-1, z, z+1] (s=1) + /2 (256x256) cross-slice residual gate",
-      "params_M": 26.085
+      "status": "APPROVED \u2014 READY FOR COLAB A100 (Folds 1-2, 150ep)",
+      "gate": "PC1 low preview recall (confirmed <50% on 17/18 vols, mean 26.7%) + M4 Z-cap Dice drop 27.04 pts (>10 pts)",
+      "design": "4-Branch asymmetric-Tanh AWE-4 HU decomposer (28 params + TPR + softmax) + [z-1, z, z+1] preview & /4 + /2 cross-slice residual gates",
+      "params_M": 26.085,
+      "approved_commit_sha": "7d07827111baa363e79cc1007653af4d27a8f861",
+      "paste_cell": "launcher/paste_cells/screen_FM2MW3_READY.py"
     },
     "FM2-ADN": {
       "status": "WIRED IN PR (26.067M, queued after FM2-JFG)",
-      "gate": "M1 foreground-background contrast compression > 15% across encoder mixers",
+      "gate": "M1 foreground-background contrast compression / 95.7% BG+large write flood across encoder mixers",
       "design": "Denominator-normalized NC-SSD readout (sum w_j B_j^T V_j / (sum w_j + eps)) + preview-guided foreground Anti-Dilution Gate",
       "params_M": 26.067
     },
     "FM2-JFG": {
       "status": "WIRED IN PR (26.068M, queued next after FM2-MW3)",
-      "gate": "M2 jssd_betas under-activation/cancellation or M3 empty-slice HD95 share > 35%",
-      "design": "Sign-corrected decoupled J-SSD (write vs decay) + stop-grad empty-slice warp relaxation (J -> 1) + NativeSeg 0.22 soft-dominance 3D continuity filter",
+      "gate": "M2 jssd_betas under-activation/cancellation (59.5% |beta|<=0.05) + M3 empty-slice HD95 (27.38 -> 6.51 px XY)",
+      "design": "Sign-locked negative J-SSD (beta_eff <= 0) + stop-grad empty-slice warp relaxation (J -> 1)",
       "params_M": 26.068
     },
     "FM2PLUS": {
@@ -131,11 +133,13 @@
     "notebooklm_sources": 194,
     "deep_research_reports": 2
   },
-  "notes": "2026-12-18: Wired all 3 Phase 2 modular arms (FM2MW3 26.085M, FM2JFG 26.068M, FM2ADN 26.067M, FM2PLUS 26.086M) in PR (https://github.com/amaanoA/fredmamba-thesis/pull/5, commit 7067cfa42d16044c27b0407ab35da6899f12e187). FM2_MW3_screen.md (150ep Folds 1-2 vs 150ep FM2FULL) presented in chat for Ali's approval.",
+  "notes": "2026-12-18: Ali approved prereg/FM2_MW3_screen.md (locked at commit 7d07827111baa363e79cc1007653af4d27a8f861; pinned Colab A100 paste cell at 14cdb14dff88ee0bca98f491eef368fe13392a33 on PR #5). Ready for Folds 1-2 150-epoch screen on Colab A100.",
   "phase2": {
     "branch": "gemini/fm2-phase2",
     "draft_commit_sha": "7067cfa42d16044c27b0407ab35da6899f12e187",
+    "approved_mw3_commit_sha": "7d07827111baa363e79cc1007653af4d27a8f861",
+    "paste_cell_commit_sha": "14cdb14dff88ee0bca98f491eef368fe13392a33",
     "pr_url": "https://github.com/amaanoA/fredmamba-thesis/pull/5",
-    "active_screen": "FM2MW3 (Status: DRAFT \u2014 awaiting Ali approval in chat)"
+    "active_screen": "FM2MW3 (APPROVED 2026-12-18 \u2014 READY FOR COLAB A100)"
   }
 }
