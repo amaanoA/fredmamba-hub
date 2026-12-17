@@ -1,7 +1,7 @@
 {
   "version": "1.5",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-14T21:35:00Z",
+  "updated_utc": "2026-12-17T21:55:00Z",
   "project": {
     "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -99,24 +99,28 @@
       "summary": "Beats 448 DSGHO by +3.71 [+0.70, +7.09] across 6 folds; trails 448 CM3DGHO by -2.50 small Dice."
     },
     "FM2-MW3": {
-      "status": "UNLOCKED FOR 2-FOLD SCREEN (PC1 17/18 + M4 +27.04 pts)",
+      "status": "DRAFT PREREG READY (26.085M, awaiting Ali approval)",
       "gate": "PC1 low preview recall (confirmed 0-12.5% on 5/6 dev vols) + M4 Z-cap Dice drop > 10 pts",
-      "design": "4-Branch asymmetric-Tanh AWE-4 HU decomposer (28 params + TPR + softmax) + [z-1, z, z+1] (s=1) + /2 (256x256) cross-slice residual gate"
+      "design": "4-Branch asymmetric-Tanh AWE-4 HU decomposer (28 params + TPR + softmax) + [z-1, z, z+1] (s=1) + /2 (256x256) cross-slice residual gate",
+      "params_M": 26.085
     },
     "FM2-ADN": {
-      "status": "UNLOCKED FOR 2-FOLD SCREEN (M1 27.2% DSGHO + 95.7% BG Flood)",
+      "status": "WIRED IN PR (26.067M, queued after FM2-JFG)",
       "gate": "M1 foreground-background contrast compression > 15% across encoder mixers",
-      "design": "Denominator-normalized NC-SSD readout (sum w_j B_j^T V_j / (sum w_j + eps)) + preview-guided foreground Anti-Dilution Gate"
+      "design": "Denominator-normalized NC-SSD readout (sum w_j B_j^T V_j / (sum w_j + eps)) + preview-guided foreground Anti-Dilution Gate",
+      "params_M": 26.067
     },
     "FM2-JFG": {
-      "status": "UNLOCKED FOR 2-FOLD SCREEN (M2 59.5% Asleep + M3 GB 27.38->7.98 px)",
+      "status": "WIRED IN PR (26.068M, queued next after FM2-MW3)",
       "gate": "M2 jssd_betas under-activation/cancellation or M3 empty-slice HD95 share > 35%",
-      "design": "Sign-corrected decoupled J-SSD (write vs decay) + stop-grad empty-slice warp relaxation (J -> 1) + NativeSeg 0.22 soft-dominance 3D continuity filter"
+      "design": "Sign-corrected decoupled J-SSD (write vs decay) + stop-grad empty-slice warp relaxation (J -> 1) + NativeSeg 0.22 soft-dominance 3D continuity filter",
+      "params_M": 26.068
     },
     "FM2PLUS": {
       "status": "PHASE 2 COMBINATION",
       "gate": "Combines passing Phase 2 arms (>= +2.5 small Dice on Folds 1-2, <= 1.35 h/fold on A100)",
-      "design": "Unified FReD-Mamba2+ architecture advancing to 6-fold CV claim (target >= 73.0+ 6-fold CV; stretch 80 small / 87 all-8)"
+      "design": "Unified FReD-Mamba2+ architecture advancing to 6-fold CV claim (target >= 73.0+ 6-fold CV; stretch 80 small / 87 all-8)",
+      "params_M": 26.086
     }
   },
   "corpus": {
@@ -127,5 +131,11 @@
     "notebooklm_sources": 194,
     "deep_research_reports": 2
   },
-  "notes": "2026-12-14T21:25:40Z: FM2_DIAG Amendment 1 (ec5077e) completed across 18 checkpoints (6 DSG, 6 DSGHO, 6 FM2FULL) and 18 validation volumes on NVIDIA L4. R-0 PASSED (max diff 0.0168 pts). All three Phase 2 screens (FM2-MW3, FM2-ADN, FM2-JFG) unlocked; M3 caught 4 split-Pancreas tail clips under post-hoc 0.22, motivating training-time empty-slice gating over aggressive post-hoc pancreas pruning."
+  "notes": "2026-12-18: Wired all 3 Phase 2 modular arms (FM2MW3 26.085M, FM2JFG 26.068M, FM2ADN 26.067M, FM2PLUS 26.086M) in PR (https://github.com/amaanoA/fredmamba-thesis/pull/5, commit 7067cfa42d16044c27b0407ab35da6899f12e187). FM2_MW3_screen.md (150ep Folds 1-2 vs 150ep FM2FULL) presented in chat for Ali's approval.",
+  "phase2": {
+    "branch": "gemini/fm2-phase2",
+    "draft_commit_sha": "7067cfa42d16044c27b0407ab35da6899f12e187",
+    "pr_url": "https://github.com/amaanoA/fredmamba-thesis/pull/5",
+    "active_screen": "FM2MW3 (Status: DRAFT \u2014 awaiting Ali approval in chat)"
+  }
 }
