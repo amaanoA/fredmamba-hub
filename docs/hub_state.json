@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-18T16:46:00Z",
+  "updated_utc": "2026-12-18T19:22:00Z",
   "project": {
     "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -23,8 +23,8 @@
     "d4_mw3_screen": true,
     "d5_adn_screen": false,
     "d6_jfg_screen": true,
-    "d7_fm2plus_screen": false,
-    "d8_6fold_cv": false,
+    "d7_fm2plus_screen": true,
+    "d8_6fold_cv": true,
     "d10_ablations": false,
     "d12_chapters_1_3": false,
     "d14_thesis_lock": false
@@ -203,7 +203,7 @@
       }
     ]
   },
-  "active_commit": "056a0135afb59d4d91d5f7775f47c4a7d44347e6",
+  "active_commit": "f5fec9d20e0895509e41ff0a3f320f8fb1566087",
   "active_branch": "gemini/fm2-phase2",
   "active_pr": "https://github.com/amaanoA/fredmamba-thesis/pull/5",
   "cs51_wired": {
@@ -460,7 +460,7 @@
   },
   "fm2p25d_cv6": {
     "prereg": "prereg/FM2PLUS25D_six_fold.md",
-    "status": "APPROVED & INDEPENDENTLY REVIEWED \u2014 Ready to execute FM2PLUS25D Folds 3-6 (51ep, ~2.1 A100 hours total)",
+    "status": "COMPLETED (24/24 runs valid; 0.52 h/fold A100 OK) \u2014 Q1 vs 448 DSGHO: POSITIVE ON ALL SIX (+4.27 [+0.98, +8.22], Pancreas +5.23 [+2.10, +8.77], All-8 +3.06 [+0.91, +5.69], Large +2.49 [+0.37, +5.39]), NOT SHOWN ON NEW FOLDS (+1.93 [-0.94, +5.40]; Large new folds +3.09 [+0.10, +7.34]); Q2 vs 448 CM3DGHO: INCONCLUSIVE (-1.94 [-4.38, +0.40], 5.17x faster, best Pancreas HD95 7.03 vs 7.43 px & equal GB HD95 15.33 vs 15.34 px); Q3 vs 150ep FM2FULL: INCONCLUSIVE (+0.56 [-2.00, +3.07], 11/18 scans higher, 2.15x faster, -44.0% GB HD95 & -16.8% PC HD95)",
     "arm": "FM2PLUS25D",
     "epochs": 51,
     "eval_epochs": [
@@ -473,5 +473,116 @@
     "approved_commit": "2bd30b044eb7390876b434f01a865863eb7f3415",
     "launcher_commit": "056a0135afb59d4d91d5f7775f47c4a7d44347e6",
     "paste_cell": "launcher/paste_cells/fm2cv_FM2PLUS25D_READY.py"
+  },
+  "fm2p25d_cv6_results": {
+    "prereg": "prereg/FM2PLUS25D_six_fold.md",
+    "approved_commit": "2bd30b044eb7390876b434f01a865863eb7f3415",
+    "archive_commit": "f5fec9d20e0895509e41ff0a3f320f8fb1566087",
+    "mean_hours_a100": 0.52,
+    "total_hours_a100_6fold": 3.13,
+    "params_M": 26.086,
+    "speed_gate_ok": true,
+    "cv6_means": {
+      "small_strict": 70.96,
+      "gallbladder_strict": 70.8,
+      "pancreas_strict": 71.27,
+      "large_strict": 91.19,
+      "all8_strict": 86.19,
+      "gb_hd95_px": 15.33,
+      "pc_hd95_px": 7.03,
+      "gb_nsd": 0.72,
+      "pc_nsd": 0.69
+    },
+    "Q1_vs_DSGHO_51ep": {
+      "label": "POSITIVE ON ALL SIX, NOT SHOWN ON NEW FOLDS",
+      "all_six_small": [
+        4.27,
+        0.98,
+        8.22,
+        12
+      ],
+      "new_folds_3_6_small": [
+        1.93,
+        -0.94,
+        5.4,
+        7
+      ],
+      "all_six_pancreas": [
+        5.23,
+        2.1,
+        8.77,
+        14
+      ],
+      "all_six_gallbladder": [
+        3.38,
+        -2.11,
+        10.48,
+        9
+      ],
+      "all_six_large": [
+        2.49,
+        0.37,
+        5.39,
+        12
+      ],
+      "new_folds_3_6_large": [
+        3.09,
+        0.1,
+        7.34,
+        9
+      ],
+      "all_six_all8": [
+        3.06,
+        0.91,
+        5.69,
+        14
+      ]
+    },
+    "Q2_vs_CM3DGHO_51ep": {
+      "label": "INCONCLUSIVE",
+      "all_six_small": [
+        -1.94,
+        -4.38,
+        0.4,
+        7
+      ],
+      "new_folds_3_6_small": [
+        -2.72,
+        -5.94,
+        0.17,
+        4
+      ],
+      "all_six_pancreas": [
+        -1.34,
+        -3.82,
+        0.98,
+        7
+      ],
+      "all_six_gallbladder": [
+        -2.14,
+        -6.16,
+        1.08,
+        8
+      ]
+    },
+    "Q3_vs_FM2FULL_150ep": {
+      "label": "INCONCLUSIVE",
+      "all_six_small": [
+        0.56,
+        -2.0,
+        3.07,
+        11
+      ],
+      "new_folds_3_6_small": [
+        0.18,
+        -1.53,
+        1.64,
+        7
+      ],
+      "gb_hd95_drop_pct": 44.0,
+      "pc_hd95_drop_pct": 16.8,
+      "speedup_x": 2.15
+    },
+    "finding_doc": "findings/FM2PLUS25D_SIX_FOLD_2026-12-19.md"
   }
 }
