@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-18T08:38:00Z",
+  "updated_utc": "2026-12-18T09:16:30Z",
   "project": {
     "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -202,5 +202,33 @@
         "a100_h": 0.44
       }
     ]
+  },
+  "active_commit": "f0957ed531ff985bef6586b0d4d2117700e3431e",
+  "active_branch": "gemini/fm2-phase2",
+  "active_pr": "https://github.com/amaanoA/fredmamba-thesis/pull/5",
+  "cs51_wired": {
+    "commit": "f0957ed531ff985bef6586b0d4d2117700e3431e",
+    "prereg": "prereg/FM2_CS51_screen.md",
+    "status": "DRAFT 2026-12-18 (awaiting Ali approval)",
+    "arms_wired": [
+      "FM2MONO",
+      "FM2ADN2",
+      "FM2JFG2",
+      "FM2AWE2D",
+      "FM2PLUS51"
+    ],
+    "primary_batch": [
+      "FM2MONO",
+      "FM2PLUS51"
+    ],
+    "epochs": 51,
+    "eval_epochs": [
+      17,
+      34,
+      51
+    ],
+    "speed_cap_a100_h": 0.6,
+    "est_total_a100_h": 1.8,
+    "step0_max_diff_512": 8.39e-06
   }
 }
