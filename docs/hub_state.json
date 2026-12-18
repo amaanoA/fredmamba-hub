@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-18T09:21:00Z",
+  "updated_utc": "2026-12-18T11:55:00Z",
   "project": {
     "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -209,7 +209,7 @@
   "cs51_wired": {
     "commit": "f0957ed531ff985bef6586b0d4d2117700e3431e",
     "prereg": "prereg/FM2_CS51_screen.md",
-    "status": "APPROVED 2026-12-18 by Ali (\"approved\") \u2014 READY TO RUN ON A100",
+    "status": "COMPLETED \u2014 NOT PASSED on Fold 2 Dice (HD95 -50.1% / -55.5%, Large +0.31/+0.53, Speed 0.47/0.46h)",
     "arms_wired": [
       "FM2MONO",
       "FM2ADN2",
@@ -234,5 +234,33 @@
     "launcher_commit": "b45784609856c0522dd377d54ac40d753857c852",
     "paste_cell": "launcher/paste_cells/screen_FM2_CS51_READY.py"
   },
-  "approved_cs51_commit": "a1e37f5de933b8562f3e06a621595baf5035325a"
+  "approved_cs51_commit": "a1e37f5de933b8562f3e06a621595baf5035325a",
+  "cs51_results": {
+    "prereg": "prereg/FM2_CS51_screen.md",
+    "commit": "a1e37f5de933b8562f3e06a621595baf5035325a",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "FM2MONO": {
+      "verdict": "NOT PASSED",
+      "fold1_small": 76.67,
+      "fold2_small": 63.19,
+      "mean_small": 69.93,
+      "fold1_large": 88.13,
+      "fold2_large": 89.31,
+      "fold1_hours": 0.43,
+      "fold2_hours": 0.42,
+      "small_hd95_mean": 30.04
+    },
+    "FM2PLUS51": {
+      "verdict": "NOT PASSED (Dice delta -0.89 vs FM2FULL, +0.04 vs FM2MONO; HD95 -50.1% vs FM2FULL / -55.5% vs FM2MONO; Large +0.31/+0.53; Speed 0.47/0.46h PASSED)",
+      "fold1_small": 76.51,
+      "fold2_small": 63.43,
+      "mean_small": 69.97,
+      "fold1_ep17_small": 78.28,
+      "fold1_large": 88.95,
+      "fold2_large": 90.02,
+      "fold1_hours": 0.47,
+      "fold2_hours": 0.46,
+      "small_hd95_mean": 13.37
+    }
+  }
 }
