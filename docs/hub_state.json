@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-18T12:19:00Z",
+  "updated_utc": "2026-12-18T13:33:00Z",
   "project": {
     "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -266,7 +266,7 @@
   "cs25d51_wired": {
     "commit": "9a4d5d8cd63a506da8e15030cfc40ec4b0a5cce5",
     "prereg": "prereg/FM2_25D51_screen.md",
-    "status": "APPROVED \u2014 Ready to execute on A100 (FM2MW3_51 + FM2PLUS25D, Folds 1-2, seed 1, 51 epochs)",
+    "status": "IN PROGRESS (1/2 DONE) \u2014 FM2MW3_51 PASSED (+2.13 mean small Dice vs 51ep FM2FULL, 78.22% / 67.75%, 0.49 / 0.48 h); FM2PLUS25D currently running on A100",
     "arms_wired": [
       "FM2MW3_51",
       "FM2PLUS25D"
@@ -287,5 +287,45 @@
     "launcher_commit": "f0b4450870c4c7dfda9898f3cba7872ce763ee8d",
     "paste_cell": "launcher/paste_cells/screen_FM2_25D51_READY.py"
   },
-  "approved_25d51_commit": "c7aa5a633f06c38f8df52d4b6fd4b7ff6cc21c87"
+  "approved_25d51_commit": "c7aa5a633f06c38f8df52d4b6fd4b7ff6cc21c87",
+  "cs25d51_results": {
+    "FM2MW3_51": {
+      "verdict": "PASSED",
+      "fold1_small_strict": 78.22,
+      "fold2_small_strict": 67.75,
+      "mean_small_strict": 72.985,
+      "delta_vs_fm2full_51ep": {
+        "fold1": 2.68,
+        "fold2": 1.57,
+        "mean": 2.13
+      },
+      "delta_vs_fm2full_150ep": {
+        "fold1": 0.42,
+        "fold2": 0.04,
+        "mean": 0.23
+      },
+      "fold1_gb_pc": [
+        86.42,
+        70.01
+      ],
+      "fold2_gb_pc": [
+        67.09,
+        68.41
+      ],
+      "fold1_large_all8": [
+        88.93,
+        86.25
+      ],
+      "fold2_large_all8": [
+        90.19,
+        84.58
+      ],
+      "small_hd95_mean_px": 23.76,
+      "hours_a100": [
+        0.49,
+        0.48
+      ],
+      "params_m": 26.085
+    }
+  }
 }
