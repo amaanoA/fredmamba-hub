@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-18T16:31:00Z",
+  "updated_utc": "2026-12-18T16:46:00Z",
   "project": {
     "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -203,7 +203,7 @@
       }
     ]
   },
-  "active_commit": "28979ce96bcd5cfa3ce93f4938e688070425fa5e",
+  "active_commit": "056a0135afb59d4d91d5f7775f47c4a7d44347e6",
   "active_branch": "gemini/fm2-phase2",
   "active_pr": "https://github.com/amaanoA/fredmamba-thesis/pull/5",
   "cs51_wired": {
@@ -460,11 +460,18 @@
   },
   "fm2p25d_cv6": {
     "prereg": "prereg/FM2PLUS25D_six_fold.md",
-    "status": "DRAFT (independent review running) \u2014 awaiting Ali approval for Folds 3-6 (51ep, ~2.1 A100 hours total)",
+    "status": "APPROVED & INDEPENDENTLY REVIEWED \u2014 Ready to execute FM2PLUS25D Folds 3-6 (51ep, ~2.1 A100 hours total)",
     "arm": "FM2PLUS25D",
     "epochs": 51,
+    "eval_epochs": [
+      17,
+      34,
+      51
+    ],
     "speed_cap_a100_h": 0.75,
     "est_total_a100_h": 2.12,
-    "paste_cell": "launcher/paste_cells/fm2cv_FM2PLUS25D.py"
+    "approved_commit": "2bd30b044eb7390876b434f01a865863eb7f3415",
+    "launcher_commit": "056a0135afb59d4d91d5f7775f47c4a7d44347e6",
+    "paste_cell": "launcher/paste_cells/fm2cv_FM2PLUS25D_READY.py"
   }
 }
