@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-18T14:26:00Z",
+  "updated_utc": "2026-12-18T14:41:00Z",
   "project": {
     "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -203,7 +203,7 @@
       }
     ]
   },
-  "active_commit": "94ad5b1a90a36aa664a6da21731cd2693c3139a0",
+  "active_commit": "ce368b6773ac3277c92b31ac95a3e16c11656747",
   "active_branch": "gemini/fm2-phase2",
   "active_pr": "https://github.com/amaanoA/fredmamba-thesis/pull/5",
   "cs51_wired": {
@@ -266,7 +266,7 @@
   "cs25d51_wired": {
     "commit": "9a4d5d8cd63a506da8e15030cfc40ec4b0a5cce5",
     "prereg": "prereg/FM2_25D51_screen.md",
-    "status": "IN PROGRESS (1/2 DONE) \u2014 FM2MW3_51 PASSED (+2.13 mean small Dice vs 51ep FM2FULL, 78.22% / 67.75%, 0.49 / 0.48 h); FM2PLUS25D currently running on A100",
+    "status": "COMPLETED \u2014 BOTH PASSED; FM2PLUS25D WINS SECTION 4 PROMOTION (78.59% / 69.58% small [+3.23 vs 51ep FM2FULL, +1.10 vs FM2MW3_51], 9.63 px small HD95 [-64.1% drop], 0.53 / 0.53 h A100)",
     "arms_wired": [
       "FM2MW3_51",
       "FM2PLUS25D"
@@ -326,12 +326,56 @@
         0.48
       ],
       "params_m": 26.085
+    },
+    "FM2PLUS25D": {
+      "verdict": "PASSED (SECTION 4 WINNER)",
+      "fold1_small_strict": 78.59,
+      "fold2_small_strict": 69.58,
+      "mean_small_strict": 74.085,
+      "delta_vs_fm2full_51ep": {
+        "fold1": 3.05,
+        "fold2": 3.4,
+        "mean": 3.23
+      },
+      "delta_vs_fm2mw3_51": {
+        "fold1": 0.37,
+        "fold2": 1.83,
+        "mean": 1.1
+      },
+      "delta_vs_fm2full_150ep": {
+        "fold1": 0.78,
+        "fold2": 1.88,
+        "mean": 1.33
+      },
+      "fold1_gb_pc": [
+        85.93,
+        71.24
+      ],
+      "fold2_gb_pc": [
+        74.39,
+        64.78
+      ],
+      "fold1_large_all8": [
+        89.35,
+        86.66
+      ],
+      "fold2_large_all8": [
+        90.3,
+        85.12
+      ],
+      "small_hd95_mean_px": 9.63,
+      "small_hd95_drop_pct": 64.1,
+      "hours_a100": [
+        0.53,
+        0.53
+      ],
+      "params_m": 26.086
     }
   },
   "pan80_wired": {
-    "commit": "94ad5b1a90a36aa664a6da21731cd2693c3139a0",
+    "commit": "ce368b6773ac3277c92b31ac95a3e16c11656747",
     "prereg": "prereg/FM2_PAN80_screen.md",
-    "status": "DRAFT READY \u2014 Pre-wired & verified (36 unit tests + live 128/512 PyTorch checks), awaiting FM2PLUS25D completion & Ali approval",
+    "status": "LOCKED ON FM2P80PLUS (DRAFT prereg/FM2_PAN80_screen.md vs winning FM2PLUS25D) \u2014 awaiting Ali approval",
     "arms_wired": [
       "FM2P80",
       "FM2P80PLUS"
@@ -348,6 +392,7 @@
     ],
     "speed_cap_a100_h": 0.75,
     "est_total_a100_h": 1.15,
-    "paste_cell": "launcher/paste_cells/screen_FM2_PAN80.py"
+    "paste_cell": "launcher/paste_cells/screen_FM2_PAN80.py",
+    "selected_arm": "FM2P80PLUS"
   }
 }
