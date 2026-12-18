@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-18T14:46:00Z",
+  "updated_utc": "2026-12-18T16:31:00Z",
   "project": {
     "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -375,7 +375,7 @@
   "pan80_wired": {
     "commit": "ce368b6773ac3277c92b31ac95a3e16c11656747",
     "prereg": "prereg/FM2_PAN80_screen.md",
-    "status": "APPROVED \u2014 Ready to execute FM2P80PLUS on A100 (Folds 1-2, seed 1, 51 epochs, ~1.15h total)",
+    "status": "COMPLETED \u2014 NOT PASSED at Epoch 51 (79.69% / 66.67% small [-0.91 vs FM2PLUS25D], 74.54% / 62.60% Pancreas [+0.56], 0.67 / 0.65 h A100; Ep 17 peaked at 79.63% / 72.15% small & 76.34% / 71.17% Pancreas before Fold-2 oversampling/5-slice Z-slab drift; logged in T3 ledger; FM2PLUS25D promoted to 51ep 6-fold CV)",
     "arms_wired": [
       "FM2P80",
       "FM2P80PLUS"
@@ -397,5 +397,74 @@
     "approved_commit": "a450a866d1458632fca36571e204c41adc59da54",
     "launcher_commit": "28979ce96bcd5cfa3ce93f4938e688070425fa5e"
   },
-  "approved_pan80_commit": "a450a866d1458632fca36571e204c41adc59da54"
+  "approved_pan80_commit": "a450a866d1458632fca36571e204c41adc59da54",
+  "pan80_results": {
+    "prereg": "prereg/FM2_PAN80_screen.md",
+    "commit": "a450a866d1458632fca36571e204c41adc59da54",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "FM2P80PLUS": {
+      "verdict": "NOT PASSED (T3 Ledger; FM2PLUS25D promoted to 6-fold CV per Line 5)",
+      "fold1_small_strict": 79.69,
+      "fold2_small_strict": 66.67,
+      "mean_small_strict": 73.18,
+      "fold1_gb_pc": [
+        84.83,
+        74.54
+      ],
+      "fold2_gb_pc": [
+        70.74,
+        62.6
+      ],
+      "fold1_large_all8": [
+        89.83,
+        87.29
+      ],
+      "fold2_large_all8": [
+        90.26,
+        84.37
+      ],
+      "small_hd95_mean_px": 10.89,
+      "fold1_gb_pc_hd95_px": [
+        12.45,
+        5.95
+      ],
+      "fold2_gb_pc_hd95_px": [
+        2.67,
+        22.51
+      ],
+      "hours_a100": [
+        0.67,
+        0.65
+      ],
+      "params_m": 26.145,
+      "ep17_peak_exploratory": {
+        "fold1_small_gb_pc": [
+          79.63,
+          82.91,
+          76.34
+        ],
+        "fold2_small_gb_pc": [
+          72.15,
+          73.13,
+          71.17
+        ],
+        "mean_small": 75.89,
+        "mean_pancreas": 73.755,
+        "pc_hd95_px": [
+          5.48,
+          5.95
+        ]
+      },
+      "finding_doc": "findings/FM2_PAN80_SCREEN_2026-12-18.md"
+    }
+  },
+  "fm2p25d_cv6": {
+    "prereg": "prereg/FM2PLUS25D_six_fold.md",
+    "status": "DRAFT (independent review running) \u2014 awaiting Ali approval for Folds 3-6 (51ep, ~2.1 A100 hours total)",
+    "arm": "FM2PLUS25D",
+    "epochs": 51,
+    "speed_cap_a100_h": 0.75,
+    "est_total_a100_h": 2.12,
+    "paste_cell": "launcher/paste_cells/fm2cv_FM2PLUS25D.py"
+  }
 }
