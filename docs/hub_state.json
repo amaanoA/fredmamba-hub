@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-18T13:33:00Z",
+  "updated_utc": "2026-12-18T14:26:00Z",
   "project": {
     "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -203,7 +203,7 @@
       }
     ]
   },
-  "active_commit": "f0b4450870c4c7dfda9898f3cba7872ce763ee8d",
+  "active_commit": "94ad5b1a90a36aa664a6da21731cd2693c3139a0",
   "active_branch": "gemini/fm2-phase2",
   "active_pr": "https://github.com/amaanoA/fredmamba-thesis/pull/5",
   "cs51_wired": {
@@ -327,5 +327,27 @@
       ],
       "params_m": 26.085
     }
+  },
+  "pan80_wired": {
+    "commit": "94ad5b1a90a36aa664a6da21731cd2693c3139a0",
+    "prereg": "prereg/FM2_PAN80_screen.md",
+    "status": "DRAFT READY \u2014 Pre-wired & verified (36 unit tests + live 128/512 PyTorch checks), awaiting FM2PLUS25D completion & Ali approval",
+    "arms_wired": [
+      "FM2P80",
+      "FM2P80PLUS"
+    ],
+    "params_M": {
+      "FM2P80": 26.143,
+      "FM2P80PLUS": 26.145
+    },
+    "epochs": 51,
+    "eval_epochs": [
+      17,
+      34,
+      51
+    ],
+    "speed_cap_a100_h": 0.75,
+    "est_total_a100_h": 1.15,
+    "paste_cell": "launcher/paste_cells/screen_FM2_PAN80.py"
   }
 }
