@@ -1,7 +1,7 @@
 {
-  "version": "1.9",
+  "version": "2.0",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-18T07:40:00Z",
+  "updated_utc": "2026-12-18T08:38:00Z",
   "project": {
     "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -154,7 +154,7 @@
     "notebooklm_sources": 194,
     "deep_research_reports": 2
   },
-  "notes": "2026-12-18: Completed FM2JFG Folds 1-2 150-epoch screen on A100-SXM4-40GB (1.18/1.17h <= 1.35h speed PASSED; small 3D HD95 slashed -68.2% [27.42 -> 8.71 px, Fold 2 GB 85.49 -> 14.04 px]; Fold 2 peaked 69.23% at e50 [+1.52 vs FM2FULL], but hard pres_gate x _organ_density_kl saturation dropped e150 Dice to 76.07/61.51 -> NOT PASSED, logged in T3 ledger). Advancing to pure-2D FM2ADN (26.067M, ~1.18h/fold, leaves FoveaWarp untouched, targets M1 95.7% BG write flood).",
+  "notes": "2026-12-18: Completed 4-Agent Co-Scientist Tournament (live board at https://amaanoa.github.io/fredmamba-hub/co_scientist.html). Caught 4 code/scheduler bugs before spending GPU hours (including 20.71%-62.65% Step-0 softplus(dt_bias) shock in v1 FM2ADN -> fixed to 0.000047% in ADN2, dead clamp_backward(0) grad, and 0.9998 tanh saturation under T_max=budget//3 rebound). Ready for fast 51-epoch pure-2D screening (~0.45 h/fold on A100).",
   "phase2": {
     "branch": "gemini/fm2-phase2",
     "draft_commit_sha": "7067cfa42d16044c27b0407ab35da6899f12e187",
@@ -165,5 +165,42 @@
     "approved_jfg_commit_sha": "053dac75ff6a755269a983a3d5452e28fe22e557",
     "jfg_paste_cell_commit_sha": "7f4db9a59124149ec3b57b482a7876519a12b024",
     "jfg_verdict": "NOT PASSED (T3 Ledger: -68.2% HD95 drop, 1.18h A100, -3.97 Dice; excluded from FM2PLUS)"
+  },
+  "co_scientist": {
+    "status": "COMPLETED (4 Agents + 21 Pairwise Elo Debates + 8.91s PyTorch CPU Stress-Test)",
+    "live_board_url": "https://amaanoa.github.io/fredmamba-hub/co_scientist.html",
+    "bugs_caught_pre_gpu": 4,
+    "top_elo_ranking": [
+      {
+        "rank": 1,
+        "id": "C5 \u00b7 FM2PLUS51",
+        "elo": 1657.3,
+        "a100_h": 0.46
+      },
+      {
+        "rank": 2,
+        "id": "C2 \u00b7 FM2ADN2_51",
+        "elo": 1634.0,
+        "a100_h": 0.45
+      },
+      {
+        "rank": 3,
+        "id": "C3 \u00b7 FM2JFG2_51",
+        "elo": 1625.7,
+        "a100_h": 0.45
+      },
+      {
+        "rank": 4,
+        "id": "C4 \u00b7 FM2AWE2D_51",
+        "elo": 1487.8,
+        "a100_h": 0.45
+      },
+      {
+        "rank": 5,
+        "id": "C1 \u00b7 FM2MONO51 (Gate-0 Schedule Control)",
+        "elo": 1473.1,
+        "a100_h": 0.44
+      }
+    ]
   }
 }

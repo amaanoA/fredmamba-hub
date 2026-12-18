@@ -1,0 +1,387 @@
+{
+  "updated_utc": "2026-12-18T08:35:30Z",
+  "agents": [
+    {
+      "id": "A1",
+      "role": "Generation & Architecture Strategist",
+      "status": "COMPLETED",
+      "file": "01_generation_candidates.md",
+      "summary": "Designed 5 pure-2D 51-epoch candidates (0.44-0.46 h/fold A100) preserving changed==393 VSSD-Tiny init & 0.2x encoder LR."
+    },
+    {
+      "id": "A2",
+      "role": "Adversarial Red-Team Reflection Reviewer",
+      "status": "COMPLETED",
+      "file": "02_redteam_reflection.md",
+      "summary": "Caught 4 pre-run bugs: softplus(dt_bias) Step-0 scale shock, clamp_backward(0) dead gradient, air-skewed rel_norm>1.0, and train.py:44 recipe bypass."
+    },
+    {
+      "id": "A3",
+      "role": "PyTorch & NumPy Zero-GPU Stress-Tester",
+      "status": "COMPLETED (8.91s CPU)",
+      "file": "03_numerical_stress_test.md",
+      "summary": "Measured 20.71%-62.65% Step-0 shock -> 0.000047% in ADN2; reproduced 0.9998 tanh saturation -> 0.938 in JFG2 (1.92x selectivity); 4.30% -> 15.41% small-organ write share."
+    },
+    {
+      "id": "A4",
+      "role": "Pairwise Elo Judge & Meta-Review",
+      "status": "COMPLETED (21 Pairwise Matches)",
+      "file": "04_elo_tournament_metareview.md",
+      "summary": "Ranked 7 candidates via round-robin Elo tournament; recommended fast 2-arm 51-epoch A100 batch: C1 (FM2MONO51 control) + Top Repaired Arm (~1.75 A100-h total for both!)."
+    }
+  ],
+  "leaderboard": [
+    {
+      "id": "C5_FM2PLUS51",
+      "name": "C5 \u00b7 FM2PLUS51 (Unified Repaired ADN2 + JFG2 + Zero-Init AWE2D, 51ep Single-Cosine)",
+      "short": "C5 \u00b7 FM2PLUS51",
+      "params_delta": "+2,177 (+0.008%)",
+      "est_a100_h": 0.46,
+      "step0_rel_l2_pct": 4.7e-05,
+      "small_write_share_pct": 15.41,
+      "focal_selectivity_x": 1.92,
+      "rubric": {
+        "step0_fidelity": 9.8,
+        "lr_stability": 9.6,
+        "m1_write_gain": 9.7,
+        "hd95_lowrecall_safety": 9.5,
+        "thesis_defensibility": 8.6
+      },
+      "role": "Champion Synthesis (run right after/alongside C1 anchor)",
+      "verdict": "RANK #1 ELO \u2014 Full M1+M2+M3+PC1 synergy with 0.000047% Step-0 distortion & 3.58x write-share lift",
+      "composite": 9.508,
+      "elo": 1657.3,
+      "wins": 6,
+      "losses": 0
+    },
+    {
+      "id": "C2_FM2ADN2_51",
+      "name": "C2 \u00b7 FM2ADN2_51 (Exact-Identity ADN2: Preserve dt.mean + relu(rel_norm-1.5) + Smooth Gate, 51ep Single-Cosine)",
+      "short": "C2 \u00b7 FM2ADN2_51",
+      "params_delta": "+252 (+0.001%)",
+      "est_a100_h": 0.45,
+      "step0_rel_l2_pct": 4.7e-05,
+      "small_write_share_pct": 6.8,
+      "focal_selectivity_x": 1.84,
+      "rubric": {
+        "step0_fidelity": 10.0,
+        "lr_stability": 9.7,
+        "m1_write_gain": 8.3,
+        "hd95_lowrecall_safety": 9.1,
+        "thesis_defensibility": 9.6
+      },
+      "role": "Cleanest Single-Mechanism M1 Remedy (zero warp touch)",
+      "verdict": "RANK #2 ELO \u2014 Fixes 20.71%-62.65% softplus(dt_bias) shock & dead clamp grad; 100% low-recall safe",
+      "composite": 9.358,
+      "elo": 1634.0,
+      "wins": 5,
+      "losses": 1
+    },
+    {
+      "id": "C3_FM2JFG2_51",
+      "name": "C3 \u00b7 FM2JFG2_51 (KL-Decoupled + Two-Tier g_min=0.40 Empty-Slice Gate + 0.2x-LR J-SSD, 51ep Single-Cosine)",
+      "short": "C3 \u00b7 FM2JFG2_51",
+      "params_delta": "+1,249 (+0.005%)",
+      "est_a100_h": 0.45,
+      "step0_rel_l2_pct": 0.0,
+      "small_write_share_pct": 9.44,
+      "focal_selectivity_x": 1.92,
+      "rubric": {
+        "step0_fidelity": 10.0,
+        "lr_stability": 9.4,
+        "m1_write_gain": 8.5,
+        "hd95_lowrecall_safety": 9.3,
+        "thesis_defensibility": 9.2
+      },
+      "role": "Repaired Boundary + Zoom Remedy (rescues Fold 2 overlap while keeping -68% HD95)",
+      "verdict": "RANK #3 ELO \u2014 Eliminates 0.9998 tanh rail saturation; lifts focal selectivity 1.045x -> 1.918x",
+      "composite": 9.316,
+      "elo": 1625.7,
+      "wins": 4,
+      "losses": 2
+    },
+    {
+      "id": "C4_FM2AWE2D_51",
+      "name": "C4 \u00b7 FM2AWE2D_51 (Zero-Init Residual AWE-4 28-Param HU Decomposer in Pure 2D, No TriSlice)",
+      "short": "C4 \u00b7 FM2AWE2D_51",
+      "params_delta": "+679 (+0.003%)",
+      "est_a100_h": 0.45,
+      "step0_rel_l2_pct": 0.0,
+      "small_write_share_pct": 4.85,
+      "focal_selectivity_x": 1.78,
+      "rubric": {
+        "step0_fidelity": 9.9,
+        "lr_stability": 9.2,
+        "m1_write_gain": 5.6,
+        "hd95_lowrecall_safety": 7.6,
+        "thesis_defensibility": 8.9
+      },
+      "role": "Pure-2D PC1 Preview Contrast Booster (0.45h vs 2.01h MW3)",
+      "verdict": "RANK #5 ELO \u2014 Solves tpr_logit=0 Step-0 RGB shift via gamma_awe=0 residual; best folded into C5",
+      "composite": 8.286,
+      "elo": 1487.8,
+      "wins": 3,
+      "losses": 3
+    },
+    {
+      "id": "C1_FM2MONO51",
+      "name": "C1 \u00b7 FM2MONO51 (Exact FM2FULL + 3ep Warmup & 48ep Monotonic Single-Cosine, 0.2x Encoder LR Preserved)",
+      "short": "C1 \u00b7 FM2MONO51",
+      "params_delta": "+0 (26.067M)",
+      "est_a100_h": 0.44,
+      "step0_rel_l2_pct": 0.0,
+      "small_write_share_pct": 4.3,
+      "focal_selectivity_x": 1.65,
+      "rubric": {
+        "step0_fidelity": 10.0,
+        "lr_stability": 9.8,
+        "m1_write_gain": 4.5,
+        "hd95_lowrecall_safety": 6.5,
+        "thesis_defensibility": 10.0
+      },
+      "role": "Mandatory Gate-0 Unconfounded 51-Epoch Schedule Control (0.88 A100-h total for Folds 1-2)",
+      "verdict": "RANK #4 ELO (GATE-0 ANCHOR) \u2014 Isolates removing the Epoch-34 100x LR spike so examiner sees zero confounding",
+      "composite": 8.156,
+      "elo": 1473.1,
+      "wins": 2,
+      "losses": 4
+    },
+    {
+      "id": "B2_FM2JFG_v1_RAN",
+      "name": "Baseline \u00b7 Un-repaired FM2JFG_v1 (hard sx*pres_gate + unmasked 20:1 KL + 100x LR rebound)",
+      "short": "v1 \u00b7 FM2JFG_ran",
+      "params_delta": "+1,249",
+      "est_a100_h": 1.18,
+      "step0_rel_l2_pct": 0.0,
+      "small_write_share_pct": 6.84,
+      "focal_selectivity_x": 1.05,
+      "rubric": {
+        "step0_fidelity": 9.5,
+        "lr_stability": 2.5,
+        "m1_write_gain": 6.8,
+        "hd95_lowrecall_safety": 3.5,
+        "thesis_defensibility": 5.0
+      },
+      "role": "Empirical Calibration Anchor (-68.2% HD95, but -3.97 Dice from 0.9998 tanh saturation)",
+      "verdict": "EMPIRICAL CALIBRATION \u2014 Proved empty-slice HD95 fix (-68.2%), diagnosed & repaired in C3/C5",
+      "composite": 5.59,
+      "elo": 1347.7,
+      "wins": 1,
+      "losses": 5
+    },
+    {
+      "id": "B1_FM2ADN_v1_DRAFT",
+      "name": "Baseline \u00b7 Un-repaired FM2ADN_v1 (softplus(dt_bias) ref + clamp(0) + rel_norm>1.0 + 3-seg cosine)",
+      "short": "v1 \u00b7 FM2ADN_raw",
+      "params_delta": "+252",
+      "est_a100_h": 0.45,
+      "step0_rel_l2_pct": 20.71,
+      "small_write_share_pct": 5.42,
+      "focal_selectivity_x": 1.35,
+      "rubric": {
+        "step0_fidelity": 2.0,
+        "lr_stability": 4.2,
+        "m1_write_gain": 6.5,
+        "hd95_lowrecall_safety": 4.8,
+        "thesis_defensibility": 6.0
+      },
+      "role": "Caught & Rejected Before GPU Run (saved ~2.4 A100-h!)",
+      "verdict": "REJECTED BY RED-TEAM & STRESS-TEST \u2014 20.71%-62.65% Step-0 VSSD shock + dead clamp_backward(0) grad",
+      "composite": 4.504,
+      "elo": 1274.3,
+      "wins": 0,
+      "losses": 6
+    }
+  ],
+  "matches": [
+    {
+      "a": "C5 \u00b7 FM2PLUS51",
+      "b": "C2 \u00b7 FM2ADN2_51",
+      "score_a": 9.508,
+      "score_b": 9.358,
+      "win_prob_a": 0.582,
+      "winner": "C5 \u00b7 FM2PLUS51",
+      "decisive_axis": "m1_write_gain"
+    },
+    {
+      "a": "C5 \u00b7 FM2PLUS51",
+      "b": "C3 \u00b7 FM2JFG2_51",
+      "score_a": 9.508,
+      "score_b": 9.316,
+      "win_prob_a": 0.604,
+      "winner": "C5 \u00b7 FM2PLUS51",
+      "decisive_axis": "m1_write_gain"
+    },
+    {
+      "a": "C5 \u00b7 FM2PLUS51",
+      "b": "C1 \u00b7 FM2MONO51",
+      "score_a": 9.508,
+      "score_b": 8.156,
+      "win_prob_a": 0.951,
+      "winner": "C5 \u00b7 FM2PLUS51",
+      "decisive_axis": "m1_write_gain"
+    },
+    {
+      "a": "C5 \u00b7 FM2PLUS51",
+      "b": "C4 \u00b7 FM2AWE2D_51",
+      "score_a": 9.508,
+      "score_b": 8.286,
+      "win_prob_a": 0.936,
+      "winner": "C5 \u00b7 FM2PLUS51",
+      "decisive_axis": "m1_write_gain"
+    },
+    {
+      "a": "C5 \u00b7 FM2PLUS51",
+      "b": "v1 \u00b7 FM2ADN_raw",
+      "score_a": 9.508,
+      "score_b": 4.504,
+      "win_prob_a": 1.0,
+      "winner": "C5 \u00b7 FM2PLUS51",
+      "decisive_axis": "step0_fidelity"
+    },
+    {
+      "a": "C5 \u00b7 FM2PLUS51",
+      "b": "v1 \u00b7 FM2JFG_ran",
+      "score_a": 9.508,
+      "score_b": 5.59,
+      "win_prob_a": 1.0,
+      "winner": "C5 \u00b7 FM2PLUS51",
+      "decisive_axis": "lr_stability"
+    },
+    {
+      "a": "C2 \u00b7 FM2ADN2_51",
+      "b": "C3 \u00b7 FM2JFG2_51",
+      "score_a": 9.358,
+      "score_b": 9.316,
+      "win_prob_a": 0.523,
+      "winner": "C2 \u00b7 FM2ADN2_51",
+      "decisive_axis": "thesis_defensibility"
+    },
+    {
+      "a": "C2 \u00b7 FM2ADN2_51",
+      "b": "C1 \u00b7 FM2MONO51",
+      "score_a": 9.358,
+      "score_b": 8.156,
+      "win_prob_a": 0.934,
+      "winner": "C2 \u00b7 FM2ADN2_51",
+      "decisive_axis": "m1_write_gain"
+    },
+    {
+      "a": "C2 \u00b7 FM2ADN2_51",
+      "b": "C4 \u00b7 FM2AWE2D_51",
+      "score_a": 9.358,
+      "score_b": 8.286,
+      "win_prob_a": 0.914,
+      "winner": "C2 \u00b7 FM2ADN2_51",
+      "decisive_axis": "m1_write_gain"
+    },
+    {
+      "a": "C2 \u00b7 FM2ADN2_51",
+      "b": "v1 \u00b7 FM2ADN_raw",
+      "score_a": 9.358,
+      "score_b": 4.504,
+      "win_prob_a": 1.0,
+      "winner": "C2 \u00b7 FM2ADN2_51",
+      "decisive_axis": "step0_fidelity"
+    },
+    {
+      "a": "C2 \u00b7 FM2ADN2_51",
+      "b": "v1 \u00b7 FM2JFG_ran",
+      "score_a": 9.358,
+      "score_b": 5.59,
+      "win_prob_a": 1.0,
+      "winner": "C2 \u00b7 FM2ADN2_51",
+      "decisive_axis": "lr_stability"
+    },
+    {
+      "a": "C3 \u00b7 FM2JFG2_51",
+      "b": "C1 \u00b7 FM2MONO51",
+      "score_a": 9.316,
+      "score_b": 8.156,
+      "win_prob_a": 0.928,
+      "winner": "C3 \u00b7 FM2JFG2_51",
+      "decisive_axis": "m1_write_gain"
+    },
+    {
+      "a": "C3 \u00b7 FM2JFG2_51",
+      "b": "C4 \u00b7 FM2AWE2D_51",
+      "score_a": 9.316,
+      "score_b": 8.286,
+      "win_prob_a": 0.906,
+      "winner": "C3 \u00b7 FM2JFG2_51",
+      "decisive_axis": "m1_write_gain"
+    },
+    {
+      "a": "C3 \u00b7 FM2JFG2_51",
+      "b": "v1 \u00b7 FM2ADN_raw",
+      "score_a": 9.316,
+      "score_b": 4.504,
+      "win_prob_a": 1.0,
+      "winner": "C3 \u00b7 FM2JFG2_51",
+      "decisive_axis": "step0_fidelity"
+    },
+    {
+      "a": "C3 \u00b7 FM2JFG2_51",
+      "b": "v1 \u00b7 FM2JFG_ran",
+      "score_a": 9.316,
+      "score_b": 5.59,
+      "win_prob_a": 1.0,
+      "winner": "C3 \u00b7 FM2JFG2_51",
+      "decisive_axis": "lr_stability"
+    },
+    {
+      "a": "C1 \u00b7 FM2MONO51",
+      "b": "C4 \u00b7 FM2AWE2D_51",
+      "score_a": 8.156,
+      "score_b": 8.286,
+      "win_prob_a": 0.429,
+      "winner": "C4 \u00b7 FM2AWE2D_51",
+      "decisive_axis": "m1_write_gain"
+    },
+    {
+      "a": "C1 \u00b7 FM2MONO51",
+      "b": "v1 \u00b7 FM2ADN_raw",
+      "score_a": 8.156,
+      "score_b": 4.504,
+      "win_prob_a": 1.0,
+      "winner": "C1 \u00b7 FM2MONO51",
+      "decisive_axis": "step0_fidelity"
+    },
+    {
+      "a": "C1 \u00b7 FM2MONO51",
+      "b": "v1 \u00b7 FM2JFG_ran",
+      "score_a": 8.156,
+      "score_b": 5.59,
+      "win_prob_a": 0.996,
+      "winner": "C1 \u00b7 FM2MONO51",
+      "decisive_axis": "lr_stability"
+    },
+    {
+      "a": "C4 \u00b7 FM2AWE2D_51",
+      "b": "v1 \u00b7 FM2ADN_raw",
+      "score_a": 8.286,
+      "score_b": 4.504,
+      "win_prob_a": 1.0,
+      "winner": "C4 \u00b7 FM2AWE2D_51",
+      "decisive_axis": "step0_fidelity"
+    },
+    {
+      "a": "C4 \u00b7 FM2AWE2D_51",
+      "b": "v1 \u00b7 FM2JFG_ran",
+      "score_a": 8.286,
+      "score_b": 5.59,
+      "win_prob_a": 0.997,
+      "winner": "C4 \u00b7 FM2AWE2D_51",
+      "decisive_axis": "lr_stability"
+    },
+    {
+      "a": "v1 \u00b7 FM2ADN_raw",
+      "b": "v1 \u00b7 FM2JFG_ran",
+      "score_a": 4.504,
+      "score_b": 5.59,
+      "win_prob_a": 0.084,
+      "winner": "v1 \u00b7 FM2JFG_ran",
+      "decisive_axis": "step0_fidelity"
+    }
+  ]
+}
