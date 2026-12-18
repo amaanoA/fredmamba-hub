@@ -1,7 +1,7 @@
 {
-  "version": "1.6",
+  "version": "1.7",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-17T22:11:00Z",
+  "updated_utc": "2026-12-18T04:53:30Z",
   "project": {
     "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -20,7 +20,7 @@
     "d1_prereg": true,
     "d2_diag_run": true,
     "d3_diag_audit": true,
-    "d4_mw3_screen": false,
+    "d4_mw3_screen": true,
     "d5_adn_screen": false,
     "d6_jfg_screen": false,
     "d7_fm2plus_screen": false,
@@ -81,8 +81,8 @@
   "arms": [
     "FM2FULL",
     "FM2-MW3",
-    "FM2-ADN",
     "FM2-JFG",
+    "FM2-ADN",
     "FM2PLUS"
   ],
   "arm_details": {
@@ -99,30 +99,37 @@
       "summary": "Beats 448 DSGHO by +3.71 [+0.70, +7.09] across 6 folds; trails 448 CM3DGHO by -2.50 small Dice."
     },
     "FM2-MW3": {
-      "status": "APPROVED \u2014 READY FOR COLAB A100 (Folds 1-2, 150ep)",
-      "gate": "PC1 low preview recall (confirmed <50% on 17/18 vols, mean 26.7%) + M4 Z-cap Dice drop 27.04 pts (>10 pts)",
-      "design": "4-Branch asymmetric-Tanh AWE-4 HU decomposer (28 params + TPR + softmax) + [z-1, z, z+1] preview & /4 + /2 cross-slice residual gates",
+      "status": "NOT PASSED \u2014 T3 LEDGER (e150: 76.98/67.59 [-0.47], 2.01h A100; e50 peak 77.15/70.71; excluded from FM2PLUS)",
+      "gate": "PC1 low preview recall (<50% on 17/18 vols) + M4 Z-cap Dice drop 27.04 pts",
+      "design": "4-Branch AWE-4 HU decomposer (28 params) + [z-1, z, z+1] preview & /4 + /2 cross-slice residual gates",
       "params_M": 26.085,
       "approved_commit_sha": "7d07827111baa363e79cc1007653af4d27a8f861",
-      "paste_cell": "launcher/paste_cells/screen_FM2MW3_READY.py"
-    },
-    "FM2-ADN": {
-      "status": "WIRED IN PR (26.067M, queued after FM2-JFG)",
-      "gate": "M1 foreground-background contrast compression / 95.7% BG+large write flood across encoder mixers",
-      "design": "Denominator-normalized NC-SSD readout (sum w_j B_j^T V_j / (sum w_j + eps)) + preview-guided foreground Anti-Dilution Gate",
-      "params_M": 26.067
+      "f1_small_e50": 77.15,
+      "f2_small_e50": 70.71,
+      "f1_small_e150": 76.98,
+      "f2_small_e150": 67.59,
+      "f2_gb_hd95_e150_px": 25.38,
+      "a100_h_f1": 2.02,
+      "a100_h_f2": 1.99,
+      "finding_doc": "findings/FM2_MW3_SCREEN_2026-12-18.md"
     },
     "FM2-JFG": {
-      "status": "WIRED IN PR (26.068M, queued next after FM2-MW3)",
+      "status": "NEXT UP \u2014 PREREG IN CHAT (pure 2D 26.068M, ~1.15h/fold A100, awaiting Ali approval)",
       "gate": "M2 jssd_betas under-activation/cancellation (59.5% |beta|<=0.05) + M3 empty-slice HD95 (27.38 -> 6.51 px XY)",
-      "design": "Sign-locked negative J-SSD (beta_eff <= 0) + stop-grad empty-slice warp relaxation (J -> 1)",
+      "design": "Sign-locked negative J-SSD (beta_eff <= 0) + stop-grad empty-slice warp relaxation (J -> 1), pure 2D loader",
       "params_M": 26.068
     },
+    "FM2-ADN": {
+      "status": "WIRED IN PR #5 (pure 2D 26.067M, ~1.15h/fold A100, queued right after FM2-JFG)",
+      "gate": "M1 95.7% BG+large write flood (4.3% small-organ share) + 1.60x p99 BG/FG norm spike",
+      "design": "VNCT write-sum denominator normalization + preview-guided foreground/outlier Anti-Dilution Gate, pure 2D loader",
+      "params_M": 26.067
+    },
     "FM2PLUS": {
-      "status": "PHASE 2 COMBINATION",
+      "status": "PHASE 2 COMBINATION (excludes mw3; will combine passing jfg / adn modules)",
       "gate": "Combines passing Phase 2 arms (>= +2.5 small Dice on Folds 1-2, <= 1.35 h/fold on A100)",
-      "design": "Unified FReD-Mamba2+ architecture advancing to 6-fold CV claim (target >= 73.0+ 6-fold CV; stretch 80 small / 87 all-8)",
-      "params_M": 26.086
+      "design": "Unified pure-2D FReD-Mamba2+ architecture advancing to 6-fold CV claim",
+      "params_M": 26.068
     }
   },
   "corpus": {
@@ -133,13 +140,13 @@
     "notebooklm_sources": 194,
     "deep_research_reports": 2
   },
-  "notes": "2026-12-18: Ali approved prereg/FM2_MW3_screen.md (locked at commit 7d07827111baa363e79cc1007653af4d27a8f861; pinned Colab A100 paste cell at 14cdb14dff88ee0bca98f491eef368fe13392a33 on PR #5). Ready for Folds 1-2 150-epoch screen on Colab A100.",
+  "notes": "2026-12-18: Completed FM2MW3 Folds 1-2 150-epoch screen on A100-SXM4-80GB (NOT PASSED at e150: 76.98/67.59 [-0.47 vs FM2FULL], 2.02/1.99h due to 3-slice 512x512 StrongAug I/O; e50 peak 77.15/70.71 [+3.08 vs e51 FM2FULL], Fold 2 GB HD95 cut 85.49 -> 25.38 px [-70.3%]). Logged transparently in T3 ledger; mw3 excluded from FM2PLUS. Advancing to pure-2D FM2JFG screen (~1.15h/fold A100).",
   "phase2": {
     "branch": "gemini/fm2-phase2",
     "draft_commit_sha": "7067cfa42d16044c27b0407ab35da6899f12e187",
     "approved_mw3_commit_sha": "7d07827111baa363e79cc1007653af4d27a8f861",
-    "paste_cell_commit_sha": "14cdb14dff88ee0bca98f491eef368fe13392a33",
     "pr_url": "https://github.com/amaanoA/fredmamba-thesis/pull/5",
-    "active_screen": "FM2MW3 (APPROVED 2026-12-18 \u2014 READY FOR COLAB A100)"
+    "mw3_verdict": "NOT PASSED (T3 Ledger; excluded from FM2PLUS)",
+    "active_screen": "FM2JFG (Status: DRAFT \u2014 5 lines presented in chat for Ali's approval)"
   }
 }
