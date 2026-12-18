@@ -1,7 +1,7 @@
 {
-  "version": "1.7",
+  "version": "1.8",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-18T04:53:30Z",
+  "updated_utc": "2026-12-18T04:58:45Z",
   "project": {
     "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -114,10 +114,12 @@
       "finding_doc": "findings/FM2_MW3_SCREEN_2026-12-18.md"
     },
     "FM2-JFG": {
-      "status": "NEXT UP \u2014 PREREG IN CHAT (pure 2D 26.068M, ~1.15h/fold A100, awaiting Ali approval)",
+      "status": "APPROVED \u2014 READY FOR COLAB A100 (Folds 1-2, 150ep, ~1.15h/fold)",
       "gate": "M2 jssd_betas under-activation/cancellation (59.5% |beta|<=0.05) + M3 empty-slice HD95 (27.38 -> 6.51 px XY)",
       "design": "Sign-locked negative J-SSD (beta_eff <= 0) + stop-grad empty-slice warp relaxation (J -> 1), pure 2D loader",
-      "params_M": 26.068
+      "params_M": 26.068,
+      "approved_commit_sha": "053dac75ff6a755269a983a3d5452e28fe22e557",
+      "paste_cell": "launcher/paste_cells/screen_FM2JFG_READY.py"
     },
     "FM2-ADN": {
       "status": "WIRED IN PR #5 (pure 2D 26.067M, ~1.15h/fold A100, queued right after FM2-JFG)",
@@ -140,13 +142,15 @@
     "notebooklm_sources": 194,
     "deep_research_reports": 2
   },
-  "notes": "2026-12-18: Completed FM2MW3 Folds 1-2 150-epoch screen on A100-SXM4-80GB (NOT PASSED at e150: 76.98/67.59 [-0.47 vs FM2FULL], 2.02/1.99h due to 3-slice 512x512 StrongAug I/O; e50 peak 77.15/70.71 [+3.08 vs e51 FM2FULL], Fold 2 GB HD95 cut 85.49 -> 25.38 px [-70.3%]). Logged transparently in T3 ledger; mw3 excluded from FM2PLUS. Advancing to pure-2D FM2JFG screen (~1.15h/fold A100).",
+  "notes": "2026-12-18: Ali approved prereg/FM2_JFG_screen.md (locked at commit 053dac75ff6a755269a983a3d5452e28fe22e557; pinned Colab A100 paste cell at 7f4db9a59124149ec3b57b482a7876519a12b024 on PR #5). Pure-2D FM2JFG (~1.15h/fold) ready on NVIDIA A100-SXM4-80GB.",
   "phase2": {
     "branch": "gemini/fm2-phase2",
     "draft_commit_sha": "7067cfa42d16044c27b0407ab35da6899f12e187",
     "approved_mw3_commit_sha": "7d07827111baa363e79cc1007653af4d27a8f861",
     "pr_url": "https://github.com/amaanoA/fredmamba-thesis/pull/5",
     "mw3_verdict": "NOT PASSED (T3 Ledger; excluded from FM2PLUS)",
-    "active_screen": "FM2JFG (Status: DRAFT \u2014 5 lines presented in chat for Ali's approval)"
+    "active_screen": "FM2JFG (APPROVED 2026-12-18 \u2014 READY FOR COLAB A100)",
+    "approved_jfg_commit_sha": "053dac75ff6a755269a983a3d5452e28fe22e557",
+    "jfg_paste_cell_commit_sha": "7f4db9a59124149ec3b57b482a7876519a12b024"
   }
 }
