@@ -1,7 +1,7 @@
 {
-  "version": "1.8",
+  "version": "1.9",
   "edition": "Git-Tracked Edition",
-  "updated_utc": "2026-12-18T04:58:45Z",
+  "updated_utc": "2026-12-18T07:40:00Z",
   "project": {
     "title": "FReD-Mamba2+ \u2014 Small-Organ Abdominal CT Segmentation",
     "author": "Ali Zayid Ali Jama",
@@ -22,7 +22,7 @@
     "d3_diag_audit": true,
     "d4_mw3_screen": true,
     "d5_adn_screen": false,
-    "d6_jfg_screen": false,
+    "d6_jfg_screen": true,
     "d7_fm2plus_screen": false,
     "d8_6fold_cv": false,
     "d10_ablations": false,
@@ -114,15 +114,27 @@
       "finding_doc": "findings/FM2_MW3_SCREEN_2026-12-18.md"
     },
     "FM2-JFG": {
-      "status": "APPROVED \u2014 READY FOR COLAB A100 (Folds 1-2, 150ep, ~1.15h/fold)",
+      "status": "NOT PASSED \u2014 T3 LEDGER (HD95 -68.2% [27.42->8.71 px], 1.18h A100 OK, but Dice 76.07/61.51 [-3.97]; e50 F2 peak 69.23; excluded from FM2PLUS)",
       "gate": "M2 jssd_betas under-activation/cancellation (59.5% |beta|<=0.05) + M3 empty-slice HD95 (27.38 -> 6.51 px XY)",
       "design": "Sign-locked negative J-SSD (beta_eff <= 0) + stop-grad empty-slice warp relaxation (J -> 1), pure 2D loader",
       "params_M": 26.068,
       "approved_commit_sha": "053dac75ff6a755269a983a3d5452e28fe22e557",
-      "paste_cell": "launcher/paste_cells/screen_FM2JFG_READY.py"
+      "paste_cell": "launcher/paste_cells/screen_FM2JFG_READY.py",
+      "f1_small_e50": 72.45,
+      "f2_small_e50": 69.23,
+      "f1_small_e150": 76.07,
+      "f2_small_e150": 61.51,
+      "small_hd95_mean_ref_px": 27.42,
+      "small_hd95_mean_jfg_px": 8.71,
+      "small_hd95_drop_pct": 68.2,
+      "f2_gb_hd95_e100_px": 6.02,
+      "f2_gb_hd95_e150_px": 14.04,
+      "a100_h_f1": 1.18,
+      "a100_h_f2": 1.17,
+      "finding_doc": "findings/FM2_JFG_SCREEN_2026-12-18.md"
     },
     "FM2-ADN": {
-      "status": "WIRED IN PR #5 (pure 2D 26.067M, ~1.15h/fold A100, queued right after FM2-JFG)",
+      "status": "NEXT UP \u2014 PREREG IN CHAT (pure 2D 26.067M, ~1.18h/fold A100, awaiting Ali approval)",
       "gate": "M1 95.7% BG+large write flood (4.3% small-organ share) + 1.60x p99 BG/FG norm spike",
       "design": "VNCT write-sum denominator normalization + preview-guided foreground/outlier Anti-Dilution Gate, pure 2D loader",
       "params_M": 26.067
@@ -142,15 +154,16 @@
     "notebooklm_sources": 194,
     "deep_research_reports": 2
   },
-  "notes": "2026-12-18: Ali approved prereg/FM2_JFG_screen.md (locked at commit 053dac75ff6a755269a983a3d5452e28fe22e557; pinned Colab A100 paste cell at 7f4db9a59124149ec3b57b482a7876519a12b024 on PR #5). Pure-2D FM2JFG (~1.15h/fold) ready on NVIDIA A100-SXM4-80GB.",
+  "notes": "2026-12-18: Completed FM2JFG Folds 1-2 150-epoch screen on A100-SXM4-40GB (1.18/1.17h <= 1.35h speed PASSED; small 3D HD95 slashed -68.2% [27.42 -> 8.71 px, Fold 2 GB 85.49 -> 14.04 px]; Fold 2 peaked 69.23% at e50 [+1.52 vs FM2FULL], but hard pres_gate x _organ_density_kl saturation dropped e150 Dice to 76.07/61.51 -> NOT PASSED, logged in T3 ledger). Advancing to pure-2D FM2ADN (26.067M, ~1.18h/fold, leaves FoveaWarp untouched, targets M1 95.7% BG write flood).",
   "phase2": {
     "branch": "gemini/fm2-phase2",
     "draft_commit_sha": "7067cfa42d16044c27b0407ab35da6899f12e187",
     "approved_mw3_commit_sha": "7d07827111baa363e79cc1007653af4d27a8f861",
     "pr_url": "https://github.com/amaanoA/fredmamba-thesis/pull/5",
     "mw3_verdict": "NOT PASSED (T3 Ledger; excluded from FM2PLUS)",
-    "active_screen": "FM2JFG (APPROVED 2026-12-18 \u2014 READY FOR COLAB A100)",
+    "active_screen": "FM2ADN (Status: DRAFT \u2014 5 lines presented in chat for Ali's approval)",
     "approved_jfg_commit_sha": "053dac75ff6a755269a983a3d5452e28fe22e557",
-    "jfg_paste_cell_commit_sha": "7f4db9a59124149ec3b57b482a7876519a12b024"
+    "jfg_paste_cell_commit_sha": "7f4db9a59124149ec3b57b482a7876519a12b024",
+    "jfg_verdict": "NOT PASSED (T3 Ledger: -68.2% HD95 drop, 1.18h A100, -3.97 Dice; excluded from FM2PLUS)"
   }
 }
